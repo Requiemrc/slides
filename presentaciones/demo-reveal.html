@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Presentación Reveal.js</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/black.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/highlight/monokai.css">
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- Slide 1 -->
+      <section data-markdown>
+        <textarea data-template>
+          ## Mi Primera Presentación Web
+          ### Desplegada en GitHub Pages
+          Usa **Espacio** o **Flechas** para navegar.
+        </textarea>
+      </section>
+
+      <!-- Slide 2 con sub-diapositiva vertical -->
+      <section>
+        <section data-markdown>
+          <textarea data-template>
+            ### Diapositivas 2D
+            Puedes navegar horizontalmente o hacia abajo.
+            
+            *(Presiona flecha abajo ↓)*
+          </textarea>
+        </section>
+        <section data-markdown>
+          <textarea data-template>
+            ### Vista en Detalle
+            ```bash
+            # Soporta bloques de código con resaltado
+            git status
+            ```
+          </textarea>
+        </section>
+      </section>
+
+      <!-- Slide 3 -->
+      <section data-markdown>
+        <textarea data-template>
+          ## Conclusiones
+          - Cero inicios de sesión necesarios en clase.
+          - Control de versiones con Git.
+        </textarea>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/markdown/markdown.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/highlight/highlight.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      plugins: [ RevealMarkdown, RevealHighlight ]
+    });
+  </script>
+</body>
+</html>
