@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KateToys - Evaluación Final y Certificación de Calidad (IT4)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/black.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/highlight/monokai.css">
+  <style>
+    .reveal table { font-size: 0.65em; margin: 15px auto; width: 95%; }
+    .reveal th { background-color: #1e293b; color: #38bdf8; text-align: center; }
+    .reveal td { text-align: center; }
+    .reveal .metric-box { border: 1px solid #334155; padding: 10px; border-radius: 8px; margin: 5px; }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- CARÁTULA E INFORMACIÓN DEL PROYECTO -->
+      <section data-markdown>
+        <textarea data-template>
+          ## KateToys - Iteración 4
+          ### Informe de Evaluación y Certificación Final de Calidad
+          **Curso:** Calidad y Pruebas de Software (2026-2)  
+          **Integrantes:** Francisco Jose Requena Chino | Alessandro Josue Artieda Santos
+        </textarea>
+      </section>
+
+      <section data-markdown>
+        <textarea data-template>
+          ### Información del Proyecto
+          * **Nombre:** Sistema Web de Gestión de Ventas e Inventario para KateToys (KTSGVI).
+          * **Objetivo General:** Centralizar y asegurar el flujo de compras a proveedores, control de inventario en tiempo real (Físico, Reservado, Disponible) y despacho (Recojo y Delivery).
+          * **Arquitectura:** Frontend SPA (React 18 + Vite + Tailwind) y Backend API REST (Node.js + Express + MongoDB).
+        </textarea>
+      </section>
+
+      <!-- CRITERIO 1: V&V -->
+      <section>
+        <section data-markdown>
+          <textarea data-template>
+            ## Criterio 1: Calidad de Entregables (V&V)
+            *(Presiona flecha abajo ↓ para ver el desglose)*
+          </textarea>
+        </section>
+        <section data-markdown>
+          <textarea data-template>
+            ### 1.1 V&V de Requerimientos (RF y RNF)
+            * **Factores Auditados:** 28 requerimientos bajo estándar ISO/IEC 15504.
+            * **Evolución:** En IT1 se registraron 25 en *Completamente* y 3 en *Ampliamente*.
+            * **Cierre IT4:** **28 de 28 en "Completamente" (100% de cumplimiento)**.
+            * **Observaciones Levantadas:**
+              * `REQ-13`: Solapamiento funcional eliminado unificando "Vaciar Carrito" en ECUS17.
+              * `REQ-16`: Nomenclatura estandarizada (`REQ-FUN-##`, `REQ-NFU-##`).
+          </textarea>
+        </section>
+        <section data-markdown>
+          <textarea data-template>
+            ### 1.2 V&V de Documentos de Proyecto
+            * **Gestión de Proyecto:** Cronograma ajustado y cuantificación monetaria de reserva de contingencia en riesgos (`Pto 15`).
+            * **Modelo del Negocio:** Trazabilidad completa entre transcripción de entrevistas y catálogo de reglas operativas de delivery.
+            * **Arquitectura (SAD) y Base de Datos:** Aprobación del 100% de los puntos de control en la 4ta iteración.
+          </textarea>
+        </section>
+        <section data-markdown>
+          <textarea data-template>
+            ### 1.3 V&V de Especificación de CUS
+            * **Línea Base IT1:** 18 Completamente, 4 Ampliamente, 1 Parcialmente.
+            * **Resultado Final IT4:** **23 de 23 factores en "Completamente" (100%)**.
+            * **Acciones Implementadas:**
+              * `REQ-CU-11`: Desacoplamiento de recepción física de mercadería y pago contable.
+              * `REQ-CU-12`: Glosario enriquecido con "Segunda Revisión", "Conforme Parcial" y "Delivery Fallido".
+              * `REQ-CU-22`: Excepciones de delivery detalladas con políticas de retorno físico al almacén.
+          </textarea>
+        </section>
+        <section data-markdown>
+          <textarea data-template>
+            ### 1.4 Evaluación y Dictamen Final (V&V)
+            | Métrica Evaluada | Línea Base (IT1) | Evaluación Final (IT4) | Conformidad |
+            | :--- | :---: | :---: | :---: |
+            | Requisitos (RF / RNF) | 89.3% | 28 / 28 | 100.0% |
+            | Especificación de CUS | 78.3% | 23 / 23 | 100.0% |
+            | Artefactos RUP | 86.5% | 37 / 37 | 100.0% |
+
+            * **Puntaje Asignado:** **2.00 / 2.00 puntos**.
+            * **Conclusión:** **Positiva.** Trazabilidad metodológica y base documental íntegra.
+            * **Recomendación:** Mantener la línea base congelada (`Baseline V2.0`) y canalizar cambios post-UAT mediante el comité formal.
+          </textarea>
+        </section>
+      </section>
+
+      <!-- CRITERIO 2: SONARQUBE -->
+      <section>
+        <section data-markdown>
+          <textarea data-template>
+            ## Criterio 2: Calidad de Código (SonarQube)
+            *(Presiona flecha abajo ↓)*
+          </textarea>
+        </section>
+        <section data-markdown>
+          <textarea data-template>
+            ### 2.1 Inspección IT4 - Backend
+            * **Líneas de Código:** 8,249 LOC (76 archivos, 422 funciones).
+            * **Quality Gate:** **PASSED**.
+            * **Mantenibilidad:** Rating **A** (0 Deuda técnica, 0 Code Smells abiertos). Remediación total de los 20 smells de IT3.
+            * **Seguridad:** Rating **A** (0 Issues, 0 Security Hotspots pendientes).
+            * **Fiabilidad:** Rating **C** (3 Medium Issues: optimización de regex en comprobantes y await en promesas de seed).
+            * **Duplicación:** 2.9% (274 líneas en 7 archivos).
+          </textarea>
+        </section>
+        <section data-markdown>
+          <textarea data-template>
+            ### 2.2 Inspección IT4 - Frontend
+            * **Líneas de Código:** 11,649 LOC (67 archivos, 1,028 funciones).
+            * **Quality Gate:** **PASSED**.
+            * **Mantenibilidad:** Rating **A** (0 Deuda técnica, 0 Code Smells abiertos). Remediación de los 18 smells de IT3.
+            * **Duplicación:** 4.3% (540 líneas en 14 archivos).
+            * **Fiabilidad:** Rating **C** (28 observaciones de espaciado JSX y cadenas).
+            * **Seguridad:** Rating **C** (1 issue auditado).
+          </textarea>
+        </section>
+        <section data-markdown>
+          <textarea data-template>
+            ### 2.3 Matriz Evolutiva SonarQube (IT2 vs IT3 vs IT4)
+            | Métrica de Calidad | Backend IT2 | Backend IT3 | Backend IT4 | Frontend IT2 | Frontend IT3 | Frontend IT4 |
+            | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+            | **Quality Gate** | Passed | Passed | **Passed** | Passed | Passed | **Passed** |
+            | **Líneas de Código** | 8,227 | 8,249 | **8,249** | 11,048 | 11,121 | **11,649** |
+            | **Maintainability** | A (14) | A (20) | **A (0)** | A (12) | A (18) | **A (0)** |
+            | **Deuda Técnica** | 1h 24m | 2h 10m | **0 min** | 1h 33m | 2h 02m | **0 min** |
+            | **Security Hotspots**| 2 (0% rev)| 2 (0% rev)| **0 (A)** | 0 | 0 | **0 (A)** |
+            | **Duplicación** | 2.9% | 2.9% | **2.9%** | 4.5% | 4.5% | **4.3%** |
+          </textarea>
+        </section>
+        <section data-markdown>
+          <textarea data-template>
+            ### 2.4 Evaluación y Dictamen Final (SonarQube)
+            * **Puntaje Asignado:** **3.70 / 4.00 puntos**.
+            * **Conclusión:** **Positiva.** Se alcanzó Deuda Técnica cero (0 min) y eliminación absoluta de Code Smells en ambos proyectos.
+            * **Recomendación:** Configurar el pipeline CI para exportar reportes de cobertura LCOV desde Jest/Vitest y simplificar las regex con riesgo de backtracking en comprobantes.
+          </textarea>
+        </section>
+      </section>
+
+      <!-- CRITERIO 3: PRUEBAS FUNCIONALES -->
+      <section>
+        <section data-markdown>
+          <textarea data-template>
+            ## Criterio 3: Pruebas Funcionales (Plantillas)
+            *(Presiona flecha abajo ↓)*
+          </textarea>
+        </section>
+        <section data-markdown>
+          <textarea data-template>
+            ### 3.1 Cobertura de CUS Críticos (IT4)
+            * **CUS01 (12 CPs):** Catálogo, filtros, restricción de precios/stock negativos e integridad referencial.
+            * **CUS04 (12 CPs):** Órdenes de compra, cálculo de IGV y bloqueo de stock prematuro.
+            * **CUS05 (10 CPs):** Recepción conforme, parcial, rechazo y Kardex.
+            * **CUS07 (12 CPs):** Límite de stock disponible, stock reservado y cálculo de flete.
+            * **CUS08 (10 CPs):** Carga y validación de voucher bancario (Yape/BCP).
+          </textarea>
+        </section>
+        <section data-markdown>
+          <textarea data-template>
+            ### 3.2 Cuadro Comparativo Funcional (IT3 vs IT4)
+            | Nivel de Severidad | Iteración 3 (Inicial) | Iteración 4 (Final) | % Resolución |
+            | :--- | :---: | :---: | :---: |
+            | **Severidad 1 (Bloqueante)** | 4 | **0** | **100.0%** |
+            | **Severidad 2 (Crítica)** | 6 | **0** | **100.0%** |
+            | **Severidad 3 (Alta)** | 5 | **0** | **100.0%** |
+            | **Severidad 4 (Media/Baja)** | 4 | **0** | **100.0%** |
+            | **Total Incidencias** | **19 detectadas** | **0 abiertas** | **100.0% Cerradas** |
+            | **Casos Exitosos** | 66.1% (37/56) | **100.0% (56/56)** | **Eficacia Total** |
+          </textarea>
+        </section>
+        <section data-markdown>
+          <textarea data-template>
+            ### 3.3 Evaluación y Dictamen Final (Pruebas)
+            * **Puntaje Asignado:** **4.00 / 4.00 puntos**.
+            * **Conclusión:** **Positiva.** Se validaron rigurosamente los 56 escenarios de prueba funcionales y los 19 defectos detectados en la IT3 fueron cerrados y verificados.
+            * **Recomendación:** Preparar los datos maestros de prueba en el entorno de staging para el acompañamiento en la fase UAT.
+          </textarea>
+        </section>
+      </section>
+
+      <!-- CERTIFICACIÓN Y CONCLUSIONES -->
+      <section>
+        <section data-markdown>
+          <textarea data-template>
+            ## Certificación Final y Pase a UAT
+            *(Presiona flecha abajo ↓)*
+          </textarea>
+        </section>
+        <section data-markdown>
+          <textarea data-template>
+            ### Dictamen de Calidad y Calificación Final
+            | Criterio de Auditoría | Peso Máx. | Puntaje Obtenido | % Cumplimiento | Estado |
+            | :--- | :---: | :---: | :---: | :---: |
+            | **Criterio 1: Calidad de Entregables (V&V)** | 02 pts | **2.00** | 100.0% | Aprobado |
+            | **Criterio 2: Calidad de Código (SonarQube)** | 04 pts | **3.70** | 92.5% | Aprobado |
+            | **Criterio 3: Calidad de Pruebas Funcionales** | 04 pts | **4.00** | 100.0% | Aprobado |
+            | **Puntaje Consolidado del Proyecto** | **10.0 pts** | **9.70 pts** | **97.0%** | **CERTIFICADO** |
+
+            > **Umbral de Certificación Requerido:** > 70.0% (7.0 pts).  
+            > **Resultado:** **APROBADO CON 97.0%**.
+          </textarea>
+        </section>
+        <section data-markdown>
+          <textarea data-template>
+            ### Conclusiones y Recomendaciones Finales
+            * **Decisión Final:** **SE OTORGA LA CERTIFICACIÓN DE CALIDAD** y se **AUTORIZA EL PASE A LA FASE DE PRUEBAS DE ACEPTACIÓN USUARIA (UAT)**.
+            * **Sustento:** La plataforma KateToys no presenta defectos bloqueantes ni deuda técnica abierta en código fuente, y su base metodológica se encuentra cerrada y verificada.
+            * **Acción Inmediata:** Desplegar la versión candidata `v2.0-rc` en el servidor de pruebas para iniciar la validación directa con los usuarios finales de la tienda.
+          </textarea>
+        </section>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/markdown/markdown.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/highlight/highlight.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      slideNumber: 'c/t',
+      plugins: [ RevealMarkdown, RevealHighlight ]
+    });
+  </script>
+</body>
+</html>
