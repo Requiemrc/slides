@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-slate-950">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KateToys - Evaluación Final y Certificación de Calidad (IT4)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts & FontAwesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbars and transition effects */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    .slide-enter { animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="h-full text-slate-100 flex flex-col overflow-hidden font-sans select-none antialiased">
+
+  <!-- TOP HEADER / PROGRESS BAR -->
+  <header class="bg-slate-900/90 backdrop-blur-md border-b border-slate-800 px-6 py-3 flex items-center justify-between z-30 shrink-0">
+    <div class="flex items-center gap-4">
+      <div class="flex items-center gap-2">
+        <span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="font-bold tracking-tight text-white flex items-center gap-1.5 text-base">
+          <i class="fa-solid fa-certificate text-brand-400"></i> KateToys
+          <span class="text-xs bg-brand-500/20 text-brand-400 font-mono px-2 py-0.5 rounded border border-brand-500/30">IT4 - FINAL</span>
+        </span>
+      </div>
+      <div class="h-4 w-[1px] bg-slate-700 hidden sm:block"></div>
+      <span id="section-badge" class="text-xs font-medium text-slate-400 uppercase tracking-wider hidden sm:inline-block">Información del Proyecto</span>
+    </div>
+
+    <!-- Quick Section Jump & Progress Tracker -->
+    <div class="flex items-center gap-4">
+      <div class="flex items-center gap-2 text-xs text-slate-400 font-mono">
+        <span id="current-slide-num" class="text-white font-bold">1</span>
+        <span>/</span>
+        <span id="total-slides-num">25</span>
+      </div>
+      <button onclick="toggleNavMenu()" class="px-3 py-1.5 text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg border border-slate-700 flex items-center gap-1.5 transition">
+        <i class="fa-solid fa-list-ul"></i> <span class="hidden md:inline">Índice</span>
+      </button>
+      <button onclick="toggleFullScreen()" class="p-2 text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg border border-slate-700 transition" title="Pantalla Completa (F)">
+        <i class="fa-solid fa-expand" id="fs-icon"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- LINEAR PROGRESS BAR -->
+  <div class="w-full bg-slate-900 h-1 z-30 shrink-0">
+    <div id="progress-bar" class="h-full bg-gradient-to-r from-brand-600 via-indigo-500 to-emerald-500 transition-all duration-300 w-0"></div>
+  </div>
+
+  <!-- MAIN SLIDES STAGE -->
+  <main class="flex-1 relative overflow-hidden flex items-center justify-center p-4 sm:p-6 lg:p-8">
+
+    <!-- SLIDE CONTAINER -->
+    <div id="slide-stage" class="w-full max-w-7xl h-full flex flex-col justify-center">
+      <!-- Slides dynamically loaded here via JS -->
+    </div>
+
+    <!-- FLOATING SECTION MENU (DRAWER) -->
+    <div id="nav-menu" class="absolute inset-y-0 right-0 w-80 bg-slate-900/95 backdrop-blur-xl border-l border-slate-800 p-6 z-40 transform translate-x-full transition-transform duration-300 shadow-2xl flex flex-col">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+        <h3 class="font-bold text-white text-sm uppercase tracking-wider flex items-center gap-2">
+          <i class="fa-solid fa-compass text-brand-400"></i> Tabla de Contenido
+        </h3>
+        <button onclick="toggleNavMenu()" class="text-slate-400 hover:text-white text-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="flex-1 overflow-y-auto py-4 space-y-2 text-sm" id="toc-list">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="pt-4 border-t border-slate-800 text-xs text-slate-500 flex justify-between">
+        <span>Navega con [←] y [→]</span>
+        <span>Espacio para avanzar</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- BOTTOM BAR / CONTROLS -->
+  <footer class="bg-slate-900/80 border-t border-slate-800 px-6 py-3 flex items-center justify-between z-30 shrink-0">
+    <div class="flex items-center gap-2 text-xs text-slate-400">
+      <span class="inline-flex items-center gap-1 bg-slate-800 px-2 py-1 rounded text-slate-300 border border-slate-700/60 font-mono">
+        <kbd>←</kbd> <kbd>→</kbd> Teclado
+      </span>
+      <span class="hidden md:inline">• Universidad Ricardo Palma (2026-2)</span>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="flex items-center gap-2">
+      <button id="btn-prev" onclick="prevSlide()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 rounded-lg border border-slate-700 flex items-center gap-2 text-xs font-semibold transition disabled:opacity-30 disabled:pointer-events-none">
+        <i class="fa-solid fa-chevron-left"></i> Anterior
+      </button>
+      <button id="btn-next" onclick="nextSlide()" class="px-5 py-2 bg-brand-600 hover:bg-brand-500 active:scale-95 text-white rounded-lg shadow-lg shadow-brand-600/30 flex items-center gap-2 text-xs font-semibold transition disabled:opacity-30 disabled:pointer-events-none">
+        Siguiente <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    // -------------------------------------------------------------
+    // SLIDE DECK DATA: 25 Detailed Slides for IT4 Final Certification
+    // -------------------------------------------------------------
+    const slidesData = [
+      // 01: PORTADA
+      {
+        section: "Información del Proyecto",
+        title: "Informe de Evaluación y Certificación Final de Calidad",
+        badge: "Fase Final • Pase a UAT",
+        content: `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center h-full">
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3 py-1 bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-semibold rounded-full">
+                <i class="fa-solid fa-award"></i> Auditoría Final de Calidad • Iteración 4
+              </div>
+              <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
+                Evaluación & Certificación de Calidad del Software
+              </h1>
+              <p class="text-base text-slate-300 leading-relaxed max-w-2xl">
+                Auditoría integral basada en los 3 criterios de calidad para dictaminar la solvencia del sistema transaccional <strong class="text-brand-300">KateToys V12</strong> y su pase a Pruebas de Aceptación Usuaria (UAT).
+              </p>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-800">
+                <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-800">
+                  <div class="text-[11px] text-slate-400 uppercase font-mono">Institución</div>
+                  <div class="text-sm font-bold text-slate-100">Univ. Ricardo Palma</div>
+                </div>
+                <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-800">
+                  <div class="text-[11px] text-slate-400 uppercase font-mono">Curso</div>
+                  <div class="text-sm font-bold text-slate-100">Calidad y Pruebas de Software</div>
+                </div>
+                <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-800 col-span-2 sm:col-span-1">
+                  <div class="text-[11px] text-slate-400 uppercase font-mono">Umbral Exigido</div>
+                  <div class="text-sm font-bold text-emerald-400">&gt; 70.0% Aprobatorio</div>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-5 bg-gradient-to-br from-slate-900 to-slate-900/60 p-6 rounded-2xl border border-slate-800/80 shadow-2xl space-y-4">
+              <h4 class="text-xs uppercase tracking-wider text-slate-400 font-bold border-b border-slate-800 pb-2">
+                <i class="fa-solid fa-users text-brand-400 mr-1.5"></i> Equipo de Proyecto y Calidad
+              </h4>
+              <ul class="space-y-3 text-sm">
+                <li class="flex items-center justify-between p-2 rounded bg-slate-800/40 border border-slate-800">
+                  <span class="text-slate-200 font-medium">Francisco Requena Chino</span>
+                  <span class="text-xs text-brand-400 font-mono">Analista de Calidad</span>
+                </li>
+                <li class="flex items-center justify-between p-2 rounded bg-slate-800/40 border border-slate-800">
+                  <span class="text-slate-200 font-medium">Alessandro Artieda Santos</span>
+                  <span class="text-xs text-brand-400 font-mono">Analista de Calidad</span>
+                </li>
+                <li class="flex items-center justify-between p-2 rounded bg-slate-800/40 border border-slate-800">
+                  <span class="text-slate-200 font-medium">Elio García Solís</span>
+                  <span class="text-xs text-emerald-400 font-mono">Gerente de Proyecto</span>
+                </li>
+                <li class="flex items-center justify-between p-2 rounded bg-slate-800/40 border border-slate-800">
+                  <span class="text-slate-200 font-medium">Edgar Reluz Isique</span>
+                  <span class="text-xs text-emerald-400 font-mono">Gerente de Proyecto</span>
+                </li>
+              </ul>
+              <div class="p-3 bg-emerald-950/40 border border-emerald-500/30 rounded-xl text-xs text-emerald-300 flex items-center gap-2">
+                <i class="fa-solid fa-check-double text-emerald-400"></i>
+                <span>Ciclo: <strong>Iteración 4 (Cierre Definitivo)</strong></span>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // 02: OBJETIVO Y PROBLEMATICA
+      {
+        section: "Información del Proyecto",
+        title: "Objetivo General, Visión y Problemática Operativa",
+        badge: "Contexto del Negocio",
+        content: `
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 h-full items-stretch">
+            <div class="bg-slate-900/80 p-6 rounded-2xl border border-rose-500/20 flex flex-col justify-between">
+              <div>
+                <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center mb-4 text-lg">
+                  <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2">Problemática Operativa</h3>
+                <ul class="space-y-2 text-sm text-slate-300">
+                  <li class="flex items-start gap-2"><i class="fa-solid fa-xmark text-rose-400 mt-1"></i> Desconexión en canales de venta (WhatsApp/Facebook).</li>
+                  <li class="flex items-start gap-2"><i class="fa-solid fa-xmark text-rose-400 mt-1"></i> Frecuentes descuadres entre compras y stock físico en almacén.</li>
+                  <li class="flex items-start gap-2"><i class="fa-solid fa-xmark text-rose-400 mt-1"></i> Validación manual y lenta de comprobantes de pago.</li>
+                  <li class="flex items-start gap-2"><i class="fa-solid fa-xmark text-rose-400 mt-1"></i> Falta de trazabilidad en delivery y recojo en tienda.</li>
+                </ul>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-800 text-xs text-rose-300 font-mono">Impacto: Reprocesos y descontrol de inventario</div>
+            </div>
+
+            <div class="bg-slate-900/80 p-6 rounded-2xl border border-brand-500/30 flex flex-col justify-between shadow-xl">
+              <div>
+                <div class="w-10 h-10 rounded-xl bg-brand-500/10 text-brand-400 flex items-center justify-center mb-4 text-lg">
+                  <i class="fa-solid fa-bullseye"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2">Objetivo del Proyecto</h3>
+                <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                  Desarrollar e implementar un sistema web transaccional centralizado para automatizar y garantizar la integridad de compras, catálogo, inventario en 3 estados y despacho logístico.
+                </p>
+                <div class="space-y-1.5 text-xs text-slate-300">
+                  <div class="p-2 bg-slate-800/60 rounded border border-slate-700/50">✓ Control dinámico: Físico, Reservado y Disponible.</div>
+                  <div class="p-2 bg-slate-800/60 rounded border border-slate-700/50">✓ Validación rigurosa de recepciones con compras pagadas.</div>
+                  <div class="p-2 bg-slate-800/60 rounded border border-slate-700/50">✓ Trazabilidad en tiempo real de delivery fallido y retorno.</div>
+                </div>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-800 text-xs text-brand-300 font-mono">Meta: 100% de operaciones centralizadas</div>
+            </div>
+
+            <div class="bg-slate-900/80 p-6 rounded-2xl border border-indigo-500/20 flex flex-col justify-between">
+              <div>
+                <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-4 text-lg">
+                  <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2">Arquitectura MERN</h3>
+                <ul class="space-y-3 text-sm text-slate-300">
+                  <li class="bg-slate-800/40 p-2.5 rounded border border-slate-800">
+                    <strong class="text-white block text-xs uppercase text-indigo-400 font-mono">Frontend SPA</strong>
+                    React 18 + Vite + Tailwind CSS (11,649 LOC)
+                  </li>
+                  <li class="bg-slate-800/40 p-2.5 rounded border border-slate-800">
+                    <strong class="text-white block text-xs uppercase text-indigo-400 font-mono">Backend API REST</strong>
+                    Node.js + Express + MongoDB (8,249 LOC)
+                  </li>
+                  <li class="bg-slate-800/40 p-2.5 rounded border border-slate-800">
+                    <strong class="text-white block text-xs uppercase text-indigo-400 font-mono">Auditoría</strong>
+                    SonarQube Community v26 en Docker Arch Linux
+                  </li>
+                </ul>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-800 text-xs text-indigo-300 font-mono">Escalabilidad desacoplada</div>
+            </div>
+          </div>
+        `
+      },
+
+      // 03: MATRIZ DE CUS
+      {
+        section: "Información del Proyecto",
+        title: "Identificación de los 32 Casos de Uso Desarrollados",
+        badge: "Alcance del Sistema",
+        content: `
+          <div class="space-y-4 h-full flex flex-col justify-between">
+            <p class="text-sm text-slate-300">
+              El sistema se estructura en 5 módulos operativos principales integrando 32 Casos de Uso del Sistema (CUS), garantizando cobertura total del modelo del negocio:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-3 flex-1">
+              <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 flex flex-col">
+                <span class="text-xs font-mono font-bold text-blue-400 uppercase mb-2 flex items-center gap-1.5">
+                  <i class="fa-solid fa-boxes-stacked"></i> Catálogo (6 CUS)
+                </span>
+                <ul class="text-xs space-y-1.5 text-slate-300 flex-1 overflow-y-auto">
+                  <li><strong>CUS01:</strong> Administrar Productos</li>
+                  <li><strong>CUS02:</strong> Buscar Productos</li>
+                  <li><strong>CUS03:</strong> Categorizar Peluches</li>
+                  <li><strong>CUS18:</strong> Ver Detalle Producto</li>
+                  <li><strong>CUS24:</strong> Configurar Precios May.</li>
+                  <li><strong>CUS31:</strong> Control Stock Mínimo</li>
+                </ul>
+              </div>
+
+              <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 flex flex-col">
+                <span class="text-xs font-mono font-bold text-emerald-400 uppercase mb-2 flex items-center gap-1.5">
+                  <i class="fa-solid fa-truck-ramp-box"></i> Compras (7 CUS)
+                </span>
+                <ul class="text-xs space-y-1.5 text-slate-300 flex-1 overflow-y-auto">
+                  <li><strong>CUS04:</strong> Registrar Compra Prov.</li>
+                  <li><strong>CUS05:</strong> Recepción Mercadería</li>
+                  <li><strong>CUS06:</strong> Gestionar Proveedores</li>
+                  <li><strong>CUS19:</strong> Validar Factura Compra</li>
+                  <li><strong>CUS20:</strong> Recepciones Parciales</li>
+                  <li><strong>CUS21:</strong> Kardex de Entrada</li>
+                  <li><strong>CUS30:</strong> Registrar Devolución</li>
+                </ul>
+              </div>
+
+              <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 flex flex-col">
+                <span class="text-xs font-mono font-bold text-amber-400 uppercase mb-2 flex items-center gap-1.5">
+                  <i class="fa-solid fa-cart-shopping"></i> Ventas (7 CUS)
+                </span>
+                <ul class="text-xs space-y-1.5 text-slate-300 flex-1 overflow-y-auto">
+                  <li><strong>CUS07:</strong> Carrito de Compras</li>
+                  <li><strong>CUS08:</strong> Validar Pago Voucher</li>
+                  <li><strong>CUS09:</strong> Generar Pedido Venta</li>
+                  <li><strong>CUS17:</strong> Checkout Multipasarela</li>
+                  <li><strong>CUS22:</strong> Reserva Temporal Stock</li>
+                  <li><strong>CUS23:</strong> Historial de Compras</li>
+                  <li><strong>CUS32:</strong> Vaciar Carrito (Unif)</li>
+                </ul>
+              </div>
+
+              <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 flex flex-col">
+                <span class="text-xs font-mono font-bold text-purple-400 uppercase mb-2 flex items-center gap-1.5">
+                  <i class="fa-solid fa-motorcycle"></i> Despacho (6 CUS)
+                </span>
+                <ul class="text-xs space-y-1.5 text-slate-300 flex-1 overflow-y-auto">
+                  <li><strong>CUS10:</strong> Despacho en Tienda</li>
+                  <li><strong>CUS11:</strong> Asignar a Repartidor</li>
+                  <li><strong>CUS12:</strong> Confirmar Entrega</li>
+                  <li><strong>CUS27:</strong> Trazabilidad Delivery</li>
+                  <li><strong>CUS28:</strong> Registro Delivery Fallido</li>
+                  <li><strong>CUS29:</strong> Retorno a Almacén</li>
+                </ul>
+              </div>
+
+              <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 flex flex-col">
+                <span class="text-xs font-mono font-bold text-rose-400 uppercase mb-2 flex items-center gap-1.5">
+                  <i class="fa-solid fa-shield-halved"></i> Seguridad (6 CUS)
+                </span>
+                <ul class="text-xs space-y-1.5 text-slate-300 flex-1 overflow-y-auto">
+                  <li><strong>CUS13:</strong> Autenticación JWT</li>
+                  <li><strong>CUS14:</strong> Recuperar Contraseña</li>
+                  <li><strong>CUS15:</strong> Gestión de Usuarios</li>
+                  <li><strong>CUS16:</strong> Roles y Permisos</li>
+                  <li><strong>CUS25:</strong> Logs de Auditoría</li>
+                  <li><strong>CUS26:</strong> Config. Pasarelas</li>
+                </ul>
+              </div>
+            </div>
+            <div class="p-3 bg-slate-900 rounded-lg border border-slate-800 text-xs text-slate-400 flex justify-between items-center">
+              <span>Total de Casos de Uso Desarrollados: <strong class="text-white">32 CUS</strong></span>
+              <span class="text-emerald-400 font-semibold"><i class="fa-solid fa-check"></i> 100% Implementados y Auditados</span>
+            </div>
+          </div>
+        `
+      },
+
+      // 04: CRITERIO 1 - V&V REQUISITOS
+      {
+        section: "Criterio 1: Calidad de Entregables (Peso: 02)",
+        title: "1.1 V&V de Requerimientos Funcionales y No Funcionales",
+        badge: "Listas de Verificación (ISO/IEC 15504)",
+        content: `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 h-full items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <p class="text-sm text-slate-300">
+                Auditoría formal de calidad aplicada sobre el catálogo de 32 Requerimientos Funcionales y 30 No Funcionales mediante la lista estándar de 28 factores de control:
+              </p>
+              <div class="overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+                <table class="w-full text-left text-xs">
+                  <thead class="bg-slate-800/80 text-slate-300 font-mono uppercase">
+                    <tr>
+                      <th class="p-3">Nivel de Cumplimiento</th>
+                      <th class="p-3 text-center">1ra Eval (IT1)</th>
+                      <th class="p-3 text-center">4ta Eval (IT4)</th>
+                      <th class="p-3 text-center">Variación</th>
+                      <th class="p-3">Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-800 text-slate-300">
+                    <tr class="hover:bg-slate-800/30">
+                      <td class="p-3 font-semibold text-white">Completamente Conforme</td>
+                      <td class="p-3 text-center">25 (89.3%)</td>
+                      <td class="p-3 text-center font-bold text-emerald-400">28 (100.0%)</td>
+                      <td class="p-3 text-center text-emerald-400">+10.7%</td>
+                      <td class="p-3"><span class="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded text-[11px]">Conforme</span></td>
+                    </tr>
+                    <tr class="hover:bg-slate-800/30">
+                      <td class="p-3">Ampliamente Conforme</td>
+                      <td class="p-3 text-center text-amber-400">3 (10.7%)</td>
+                      <td class="p-3 text-center font-bold text-slate-400">0 (0.0%)</td>
+                      <td class="p-3 text-center text-slate-400">-10.7%</td>
+                      <td class="p-3"><span class="px-2 py-0.5 bg-blue-500/20 text-blue-300 rounded text-[11px]">Levantado</span></td>
+                    </tr>
+                    <tr class="hover:bg-slate-800/30">
+                      <td class="p-3">Parcialmente / No Cumple</td>
+                      <td class="p-3 text-center">0 (0.0%)</td>
+                      <td class="p-3 text-center font-bold text-slate-400">0 (0.0%)</td>
+                      <td class="p-3 text-center text-slate-400">0.0%</td>
+                      <td class="p-3"><span class="px-2 py-0.5 bg-slate-700 text-slate-400 rounded text-[11px]">Sin Hallazgos</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg text-xs text-slate-400">
+                Total de factores auditados: <strong class="text-white">28 criterios</strong> (REQ-01 a REQ-28).
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-slate-900 p-5 rounded-2xl border border-slate-800 space-y-4">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-brand-400 flex items-center gap-1.5">
+                <i class="fa-solid fa-wrench"></i> Subsanación de Observaciones de IT1
+              </h4>
+              <div class="space-y-3 text-xs">
+                <div class="p-3 bg-slate-800/50 rounded-xl border border-slate-700/60">
+                  <div class="flex items-center justify-between text-rose-300 font-bold mb-1">
+                    <span>REQ-13: Redundancia en Carrito</span>
+                    <span class="text-[10px] bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded">LEVANTADO</span>
+                  </div>
+                  <p class="text-slate-300">Solapamiento entre ECUS17 y ECUS32. Se unificó la acción de vaciar carrito como flujo alterno dentro de la especificación de Checkout.</p>
+                </div>
+
+                <div class="p-3 bg-slate-800/50 rounded-xl border border-slate-700/60">
+                  <div class="flex items-center justify-between text-rose-300 font-bold mb-1">
+                    <span>REQ-16: Codificación Heterogénea</span>
+                    <span class="text-[10px] bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded">LEVANTADO</span>
+                  </div>
+                  <p class="text-slate-300">Se corrigió el uso de prefijos simples hacia el estándar compuesto del curso: <code>REQ-FUN-##</code> y <code>REQ-NFU-##</code>.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // 05: CRITERIO 1 - V&V DOCUMENTOS DE PROYECTO
+      {
+        section: "Criterio 1: Calidad de Entregables (Peso: 02)",
+        title: "1.2 V&V de Documentos de Proyecto y Metodología RUP",
+        badge: "Artefactos Metodológicos",
+        content: `
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 h-full items-stretch">
+            <div class="bg-slate-900/90 p-5 rounded-2xl border border-slate-800 flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-mono font-bold text-blue-400 uppercase flex items-center gap-1.5 mb-3">
+                  <i class="fa-solid fa-calendar-check"></i> Gestión de Proyecto & Riesgos
+                </span>
+                <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                  Verificación de Cronograma y Plan de Respuesta a Riesgos (Puntos 1 al 15 de la plantilla).
+                </p>
+                <div class="space-y-2 text-xs">
+                  <div class="p-2.5 bg-slate-800/50 rounded border border-slate-700/60">
+                    <strong class="text-white block">Cronograma:</strong> 100% de actividades reprogramadas de CUS03/CUS04 cumplidas con actas firmadas.
+                  </div>
+                  <div class="p-2.5 bg-slate-800/50 rounded border border-slate-700/60">
+                    <strong class="text-amber-300 block">Observación IT1 (Pto 15):</strong> Falta de cálculo monetario exacto en reserva de contingencia.
+                  </div>
+                  <div class="p-2.5 bg-emerald-950/30 text-emerald-300 rounded border border-emerald-500/30">
+                    <strong class="block text-emerald-400">Levantado IT4:</strong> Plan actualizado con reservas cuantitativas en soles por demoras de proveedores.
+                  </div>
+                </div>
+              </div>
+              <div class="text-[11px] font-mono text-emerald-400 pt-2 border-t border-slate-800">Estado: 100% Conforme</div>
+            </div>
+
+            <div class="bg-slate-900/90 p-5 rounded-2xl border border-slate-800 flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-mono font-bold text-indigo-400 uppercase flex items-center gap-1.5 mb-3">
+                  <i class="fa-solid fa-diagram-project"></i> Modelo del Negocio y Reglas
+                </span>
+                <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                  Auditoría de diagramas de procesos comerciales y catálogo de reglas operativas.
+                </p>
+                <div class="space-y-2 text-xs">
+                  <div class="p-2.5 bg-slate-800/50 rounded border border-slate-700/60">
+                    <strong class="text-white block">Procesos:</strong> Flujos completos de recepción conforme, stock reservado y delivery fallido.
+                  </div>
+                  <div class="p-2.5 bg-slate-800/50 rounded border border-slate-700/60">
+                    <strong class="text-amber-300 block">Observación IT1 (Pto 11):</strong> Reglas operativas no rastreadas a la transcripción de entrevista.
+                  </div>
+                  <div class="p-2.5 bg-emerald-950/30 text-emerald-300 rounded border border-emerald-500/30">
+                    <strong class="block text-emerald-400">Levantado IT4:</strong> Anexo formal de trazabilidad entre entrevista al sponsor y reglas del catálogo.
+                  </div>
+                </div>
+              </div>
+              <div class="text-[11px] font-mono text-emerald-400 pt-2 border-t border-slate-800">Estado: 100% Conforme</div>
+            </div>
+
+            <div class="bg-slate-900/90 p-5 rounded-2xl border border-slate-800 flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-mono font-bold text-teal-400 uppercase flex items-center gap-1.5 mb-3">
+                  <i class="fa-solid fa-database"></i> Visión, Arquitectura & Glosario
+                </span>
+                <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                  Verificación de visión del sistema, benchmarking de 3 plataformas y diseño técnico.
+                </p>
+                <div class="space-y-2 text-xs">
+                  <div class="p-2.5 bg-slate-800/50 rounded border border-slate-700/60">
+                    <strong class="text-white block">Benchmarking:</strong> Análisis de características de e-commerce frente a 3 competidores del sector.
+                  </div>
+                  <div class="p-2.5 bg-slate-800/50 rounded border border-slate-700/60">
+                    <strong class="text-amber-300 block">Glosario IT1:</strong> Ausencia de términos operacionales como "Segunda Revisión" y "Delivery Fallido".
+                  </div>
+                  <div class="p-2.5 bg-emerald-950/30 text-emerald-300 rounded border border-emerald-500/30">
+                    <strong class="block text-emerald-400">Levantado IT4:</strong> Glosario ordenado alfabéticamente con definiciones operativas aprobadas.
+                  </div>
+                </div>
+              </div>
+              <div class="text-[11px] font-mono text-emerald-400 pt-2 border-t border-slate-800">Estado: 100% Conforme</div>
+            </div>
+          </div>
+        `
+      },
+
+      // 06: CRITERIO 1 - V&V ESPECIFICACION DE CUS
+      {
+        section: "Criterio 1: Calidad de Entregables (Peso: 02)",
+        title: "1.3 V&V de Especificación de Casos de Uso (ECUS)",
+        badge: "Plantilla V&V Análisis y Diseño",
+        content: `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 h-full items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <p class="text-sm text-slate-300">
+                Auditoría sobre la especificación detallada de los 32 CUS mediante 23 criterios de control metodológico:
+              </p>
+              <div class="overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+                <table class="w-full text-left text-xs">
+                  <thead class="bg-slate-800/80 text-slate-300 font-mono uppercase">
+                    <tr>
+                      <th class="p-3">Nivel de Calificación</th>
+                      <th class="p-3 text-center">IT1 (Inicial)</th>
+                      <th class="p-3 text-center">IT4 (Cierre)</th>
+                      <th class="p-3 text-center">Variación</th>
+                      <th class="p-3">Resultado</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-800 text-slate-300">
+                    <tr class="hover:bg-slate-800/30">
+                      <td class="p-3 font-semibold text-white">Completamente Conforme</td>
+                      <td class="p-3 text-center">18 (78.3%)</td>
+                      <td class="p-3 text-center font-bold text-emerald-400">23 (100.0%)</td>
+                      <td class="p-3 text-center text-emerald-400 font-bold">+21.7%</td>
+                      <td class="p-3"><span class="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded text-[11px]">100% Aprobado</span></td>
+                    </tr>
+                    <tr class="hover:bg-slate-800/30">
+                      <td class="p-3">Ampliamente Conforme</td>
+                      <td class="p-3 text-center text-amber-400">4 (17.4%)</td>
+                      <td class="p-3 text-center font-bold text-slate-400">0 (0.0%)</td>
+                      <td class="p-3 text-center text-slate-400">-17.4%</td>
+                      <td class="p-3"><span class="px-2 py-0.5 bg-blue-500/20 text-blue-300 rounded text-[11px]">Subsanado</span></td>
+                    </tr>
+                    <tr class="hover:bg-slate-800/30">
+                      <td class="p-3">Parcialmente Conforme</td>
+                      <td class="p-3 text-center text-rose-400">1 (4.3%)</td>
+                      <td class="p-3 text-center font-bold text-slate-400">0 (0.0%)</td>
+                      <td class="p-3 text-center text-slate-400">-4.3%</td>
+                      <td class="p-3"><span class="px-2 py-0.5 bg-blue-500/20 text-blue-300 rounded text-[11px]">Subsanado</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="grid grid-cols-2 gap-3 text-xs">
+                <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg">
+                  <div class="text-slate-400">Factores Evaluados</div>
+                  <div class="text-lg font-bold text-white">23 Criterios de Control</div>
+                </div>
+                <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg">
+                  <div class="text-slate-400">Conformidad Final</div>
+                  <div class="text-lg font-bold text-emerald-400">100.0% Sin Observaciones</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-slate-900 p-5 rounded-2xl border border-slate-800 space-y-3">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-brand-400 flex items-center gap-1.5">
+                <i class="fa-solid fa-list-check"></i> Correcciones Clave en ECUS
+              </h4>
+              <div class="space-y-2 text-xs">
+                <div class="p-2.5 bg-slate-800/40 rounded border border-slate-700/50">
+                  <strong class="text-white block font-mono text-[11px]">REQ-CU-11 (Modularidad)</strong>
+                  Desacoplamiento de recepción física e inventariado respecto al pago de compras a proveedores.
+                </div>
+                <div class="p-2.5 bg-slate-800/40 rounded border border-slate-700/50">
+                  <strong class="text-white block font-mono text-[11px]">REQ-CU-21 (Redundancia)</strong>
+                  Eliminada duplicidad de especificación funcional en la gestión de vaciado y persistencia de carrito.
+                </div>
+                <div class="p-2.5 bg-slate-800/40 rounded border border-slate-700/50">
+                  <strong class="text-white block font-mono text-[11px]">REQ-CU-22 (Flujos Alternos)</strong>
+                  Se detallaron los pasos de excepción y reintentos para entregas de delivery no concretadas (ECUS28/29).
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // 07: CRITERIO 1 - EVALUACIÓN FINAL Y PONDERACIÓN
+      {
+        section: "Criterio 1: Calidad de Entregables (Peso: 02)",
+        title: "1.4 Evaluación de la Última Iteración, Calificación y Dictamen",
+        badge: "Cierre del Criterio 1",
+        content: `
+          <div class="space-y-6 h-full flex flex-col justify-between">
+            <div class="overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-800 text-slate-300 font-mono uppercase">
+                  <tr>
+                    <th class="p-3">Artefacto Evaluado (V&V)</th>
+                    <th class="p-3 text-center">Criterios</th>
+                    <th class="p-3 text-center">1ra Evaluación (IT1)</th>
+                    <th class="p-3 text-center">4ta Evaluación (IT4)</th>
+                    <th class="p-3 text-center">% Cumplimiento</th>
+                    <th class="p-3">Dictamen Parcial</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800 text-slate-300">
+                  <tr>
+                    <td class="p-3 font-medium text-white">Requisitos Funcionales y No Funcionales</td>
+                    <td class="p-3 text-center font-mono">28</td>
+                    <td class="p-3 text-center">89.3%</td>
+                    <td class="p-3 text-center font-bold text-emerald-400">28 Conformes</td>
+                    <td class="p-3 text-center font-bold text-emerald-400">100.0%</td>
+                    <td class="p-3 text-emerald-400"><i class="fa-solid fa-circle-check"></i> Conforme</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-medium text-white">Documentos de Proyecto (Gestión, Riesgos, BMM)</td>
+                    <td class="p-3 text-center font-mono">37</td>
+                    <td class="p-3 text-center">86.5%</td>
+                    <td class="p-3 text-center font-bold text-emerald-400">37 Conformes</td>
+                    <td class="p-3 text-center font-bold text-emerald-400">100.0%</td>
+                    <td class="p-3 text-emerald-400"><i class="fa-solid fa-circle-check"></i> Conforme</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-medium text-white">Especificación de Casos de Uso (ECUS)</td>
+                    <td class="p-3 text-center font-mono">23</td>
+                    <td class="p-3 text-center">78.3%</td>
+                    <td class="p-3 text-center font-bold text-emerald-400">23 Conformes</td>
+                    <td class="p-3 text-center font-bold text-emerald-400">100.0%</td>
+                    <td class="p-3 text-emerald-400"><i class="fa-solid fa-circle-check"></i> Conforme</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+              <div class="md:col-span-4 bg-emerald-950/30 p-5 rounded-2xl border border-emerald-500/30 flex flex-col justify-between">
+                <div>
+                  <div class="text-xs text-emerald-400 uppercase font-mono font-bold">Ponderación Criterio 1</div>
+                  <div class="text-4xl font-extrabold text-white my-2">2.00 <span class="text-lg text-emerald-400 font-normal">/ 02.00 pts</span></div>
+                  <div class="inline-block px-2.5 py-1 bg-emerald-500/20 text-emerald-300 text-xs rounded-full font-bold">
+                    100.0% DEL PUNTAJE MÁXIMO
+                  </div>
+                </div>
+                <div class="text-xs text-slate-400 mt-3 pt-3 border-t border-emerald-500/20 font-mono">Calificación de Excelencia</div>
+              </div>
+
+              <div class="md:col-span-4 bg-slate-900 p-5 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                <div>
+                  <div class="text-xs text-brand-400 uppercase font-mono font-bold flex items-center gap-1.5">
+                    <i class="fa-solid fa-circle-check"></i> Conclusión de Auditoría
+                  </div>
+                  <h4 class="text-base font-bold text-white mt-1 mb-2">Conclusión Positiva</h4>
+                  <p class="text-xs text-slate-300 leading-relaxed">
+                    La documentación técnica y de requisitos presenta trazabilidad completa, ausencia de ambigüedades normativas y total alineación con el software desarrollado.
+                  </p>
+                </div>
+                <span class="text-[11px] text-slate-400">Base sólida para pruebas UAT.</span>
+              </div>
+
+              <div class="md:col-span-4 bg-slate-900 p-5 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                <div>
+                  <div class="text-xs text-indigo-400 uppercase font-mono font-bold flex items-center gap-1.5">
+                    <i class="fa-solid fa-lightbulb"></i> Recomendación
+                  </div>
+                  <h4 class="text-base font-bold text-white mt-1 mb-2">Congelamiento de Línea Base</h4>
+                  <p class="text-xs text-slate-300 leading-relaxed">
+                    Congelar la línea base <code>Baseline V2.0</code> y canalizar cualquier observación emanada de las pruebas con usuarios finales bajo el procedimiento formal de Control de Cambios (CCB).
+                  </p>
+                </div>
+                <span class="text-[11px] text-slate-400">Control de alcance estricto.</span>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // 08: CRITERIO 2 - SONARQUBE IT2
+      {
+        section: "Criterio 2: Calidad de Código (Peso Máx: 04)",
+        title: "2.1 Resultados SonarQube - Segunda Iteración (IT2)",
+        badge: "Línea Base del Código Fuente",
+        content: `
+          <div class="space-y-4 h-full flex flex-col justify-between">
+            <div class="p-3 bg-slate-900 rounded-xl border border-slate-800 flex items-center justify-between text-xs">
+              <span>Alcance Analizado: <strong class="text-white">32 CUS en Desarrollo</strong></span>
+              <span class="font-mono text-slate-300">LOC Totales: <strong>19,275 Líneas de Código</strong></span>
+              <span class="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-400 font-bold rounded">Quality Gate: PASSED</span>
+            </div>
+
+            <div class="overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-800 text-slate-300 font-mono uppercase">
+                  <tr>
+                    <th class="p-3">Métrica SQALE Evaluada</th>
+                    <th class="p-3">Umbral Permitido</th>
+                    <th class="p-3 text-center">Backend IT2</th>
+                    <th class="p-3 text-center">Frontend IT2</th>
+                    <th class="p-3">Estado Inicial</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800 text-slate-300">
+                  <tr>
+                    <td class="p-3 font-semibold text-white">Líneas de Código (LOC)</td>
+                    <td class="p-3 text-slate-400">Informativo</td>
+                    <td class="p-3 text-center font-mono">8,227 LOC</td>
+                    <td class="p-3 text-center font-mono">11,048 LOC</td>
+                    <td class="p-3 text-slate-300">Base establecida</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-white">Vulnerabilidades y Bugs</td>
+                    <td class="p-3 text-slate-400">0 tolerancia</td>
+                    <td class="p-3 text-center text-emerald-400 font-mono">0 issues</td>
+                    <td class="p-3 text-center text-emerald-400 font-mono">0 issues</td>
+                    <td class="p-3 text-emerald-400"><i class="fa-solid fa-check"></i> Conforme</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-white">Mantenibilidad (Code Smells)</td>
+                    <td class="p-3 text-slate-400">Rating A (&lt; 500)</td>
+                    <td class="p-3 text-center font-mono">Rating A (17 smells)</td>
+                    <td class="p-3 text-center font-mono">Rating A (14 smells)</td>
+                    <td class="p-3 text-emerald-400"><i class="fa-solid fa-check"></i> Conforme</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-white">Deuda Técnica Acumulada</td>
+                    <td class="p-3 text-slate-400">&lt; 10 días (Ratio &lt; 5%)</td>
+                    <td class="p-3 text-center font-mono text-amber-400">1h 24min (0.1%)</td>
+                    <td class="p-3 text-center font-mono text-amber-400">1h 33min (0.0%)</td>
+                    <td class="p-3 text-emerald-400">Total: 2h 57min</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-white">Densidad de Duplicación</td>
+                    <td class="p-3 text-slate-400">&lt; 10.0%</td>
+                    <td class="p-3 text-center font-mono text-emerald-400">2.9%</td>
+                    <td class="p-3 text-center font-mono text-emerald-400">4.5%</td>
+                    <td class="p-3 text-emerald-400">Óptimo (&lt;5%)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-white">Security Hotspots</td>
+                    <td class="p-3 text-slate-400">100% revisados</td>
+                    <td class="p-3 text-center font-mono text-rose-400 font-bold">2 pendientes</td>
+                    <td class="p-3 text-center font-mono text-emerald-400">0 pendientes</td>
+                    <td class="p-3 text-rose-400"><i class="fa-solid fa-triangle-exclamation"></i> Por auditar</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 text-xs">
+              <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg">
+                <strong class="text-white block mb-1">Diagnóstico IT2:</strong> Código con arquitectura limpia y muy baja duplicación. Quality Gate aprobado en verde.
+              </div>
+              <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg">
+                <strong class="text-amber-400 block mb-1">Acción Pendiente IT2:</strong> Revisión de 2 hotspots en backend y control de complejidad en componentes de compras.
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // 09: CRITERIO 2 - SONARQUBE IT3
+      {
+        section: "Criterio 2: Calidad de Código (Peso Máx: 04)",
+        title: "2.2 Resultados SonarQube – Tercera Iteración (IT3)",
+        badge: "Pico de Desarrollo y Nuevos Flujos",
+        content: `
+          <div class="space-y-4 h-full flex flex-col justify-between">
+            <div class="p-3 bg-slate-900 rounded-xl border border-slate-800 flex items-center justify-between text-xs">
+              <span>Alcance Analizado: <strong class="text-white">32 CUS en Integración Completa</strong></span>
+              <span class="font-mono text-slate-300">LOC Totales: <strong>19,370 Líneas de Código (+95 LOC)</strong></span>
+              <span class="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-400 font-bold rounded">Quality Gate: PASSED</span>
+            </div>
+
+            <div class="overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-800 text-slate-300 font-mono uppercase">
+                  <tr>
+                    <th class="p-3">Métrica SQALE Evaluada</th>
+                    <th class="p-3">Umbral Permitido</th>
+                    <th class="p-3 text-center">Backend IT3</th>
+                    <th class="p-3 text-center">Frontend IT3</th>
+                    <th class="p-3">Estado / Veredicto</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800 text-slate-300">
+                  <tr>
+                    <td class="p-3 font-semibold text-white">Líneas de Código (LOC)</td>
+                    <td class="p-3 text-slate-400">Informativo</td>
+                    <td class="p-3 text-center font-mono">8,249 LOC</td>
+                    <td class="p-3 text-center font-mono">11,121 LOC</td>
+                    <td class="p-3 text-slate-300">Crecimiento (+95 LOC)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-white">Vulnerabilidades y Bugs</td>
+                    <td class="p-3 text-slate-400">0 tolerancia</td>
+                    <td class="p-3 text-center text-emerald-400 font-mono">0 issues</td>
+                    <td class="p-3 text-center text-emerald-400 font-mono">0 issues</td>
+                    <td class="p-3 text-emerald-400"><i class="fa-solid fa-check"></i> Conforme (Seguridad A)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-white">Mantenibilidad (Code Smells)</td>
+                    <td class="p-3 text-slate-400">Rating A (&lt; 500)</td>
+                    <td class="p-3 text-center font-mono text-amber-400">Rating A (20 smells)</td>
+                    <td class="p-3 text-center font-mono text-amber-400">Rating A (18 smells)</td>
+                    <td class="p-3 text-amber-400"><i class="fa-solid fa-triangle-exclamation"></i> Observado (+7 smells)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-white">Deuda Técnica Acumulada</td>
+                    <td class="p-3 text-slate-400">&lt; 10 días (Ratio &lt; 5%)</td>
+                    <td class="p-3 text-center font-mono text-amber-400">2h 10min (0.1%)</td>
+                    <td class="p-3 text-center font-mono text-amber-400">2h 02min (0.0%)</td>
+                    <td class="p-3 text-amber-400">Total: 4h 12min (+1h 15m)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-white">Densidad de Duplicación</td>
+                    <td class="p-3 text-slate-400">&lt; 10.0%</td>
+                    <td class="p-3 text-center font-mono text-emerald-400">2.9%</td>
+                    <td class="p-3 text-center font-mono text-emerald-400">4.5%</td>
+                    <td class="p-3 text-emerald-400">Óptimo (&lt;5%)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-white">Fiabilidad (Reliability Rating)</td>
+                    <td class="p-3 text-slate-400">Rating A</td>
+                    <td class="p-3 text-center font-mono text-amber-300">Rating B (3 issues - 15m)</td>
+                    <td class="p-3 text-center font-mono text-amber-300">Rating B (4 issues - 20m)</td>
+                    <td class="p-3 text-amber-400"><i class="fa-solid fa-triangle-exclamation"></i> Observado (replaceAll, JSX)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-white">Security Hotspots</td>
+                    <td class="p-3 text-slate-400">100% revisados</td>
+                    <td class="p-3 text-center font-mono text-rose-400 font-bold">2 pendientes (0% rev)</td>
+                    <td class="p-3 text-center font-mono text-emerald-400">0 pendientes</td>
+                    <td class="p-3 text-rose-400"><i class="fa-solid fa-shield-halved"></i> Por auditar en Back</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg">
+                <strong class="text-rose-400 block mb-1">Foco de Complejidad Front:</strong> Checkout.jsx (L111) concentró 32 puntos de complejidad cognitiva (&gt; 15 permitido).
+              </div>
+              <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg">
+                <strong class="text-amber-400 block mb-1">Foco de Complejidad Back:</strong> pedido.controller.js (L571) registró 23 puntos por condiciones y transacciones anidadas.
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // 10: CRITERIO 2 - SONARQUBE IT4 BACKEND
+      {
+        section: "Criterio 2: Calidad de Código (Peso Máx: 04)",
+        title: "2.3 Análisis SonarQube IT4 - Backend Node.js (Docker)",
+        badge: "Inspección de Cierre en Producción",
+        content: `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 h-full items-center">
+            <div class="lg:col-span-6 space-y-3">
+              <div class="p-4 bg-slate-900 rounded-2xl border border-slate-800 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-mono text-slate-400">katetoys-backend-mongodb</span>
+                  <span class="px-2.5 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-bold rounded-lg text-xs">
+                    <i class="fa-solid fa-check"></i> PASSED
+                  </span>
+                </div>
+                <div class="text-2xl font-extrabold text-white">8,249 <span class="text-sm font-normal text-slate-400">Lines of Code (76 archivos)</span></div>
+                <div class="text-xs text-slate-400">422 funciones • 3,904 sentencias ejecutables analizadas en Docker</div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div class="p-3.5 bg-slate-900 rounded-xl border border-emerald-500/30">
+                  <div class="text-[11px] text-slate-400 uppercase font-mono">Mantenibilidad</div>
+                  <div class="text-2xl font-bold text-emerald-400 mt-1">Rating A</div>
+                  <div class="text-xs text-emerald-300 font-semibold mt-1">0 smells • 0 deuda técnica</div>
+                  <div class="text-[10px] text-slate-400 mt-0.5">Se eliminaron los 20 smells de IT3</div>
+                </div>
+
+                <div class="p-3.5 bg-slate-900 rounded-xl border border-emerald-500/30">
+                  <div class="text-[11px] text-slate-400 uppercase font-mono">Security Hotspots</div>
+                  <div class="text-2xl font-bold text-emerald-400 mt-1">0 Hotspots</div>
+                  <div class="text-xs text-emerald-300 font-semibold mt-1">Rating A (Auditados)</div>
+                  <div class="text-[10px] text-slate-400 mt-0.5">Los 2 iniciales fueron justificados</div>
+                </div>
+              </div>
+
+              <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800 flex justify-between items-center text-xs">
+                <div>
+                  <div class="text-slate-400">Densidad de Duplicación</div>
+                  <div class="text-base font-bold text-emerald-400">2.9%</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-slate-400">Bloques Repetidos</div>
+                  <div class="text-base font-bold text-slate-200">22 bloques en 7 arch.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 bg-slate-900 p-5 rounded-2xl border border-slate-800 space-y-3">
+              <div class="flex items-center justify-between pb-2 border-b border-slate-800">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-amber-400 font-mono">
+                  <i class="fa-solid fa-bug"></i> Fiabilidad: Rating C (3 Issues • 45 min)
+                </h4>
+                <span class="text-xs text-slate-400 font-mono">Severidad: Medium</span>
+              </div>
+              <ul class="space-y-2 text-xs">
+                <li class="p-2.5 bg-slate-800/60 rounded-lg border border-slate-700/60">
+                  <strong class="text-amber-300 block font-mono">src/seed/seed.js (L139)</strong>
+                  Promises must be awaited or end with .catch(). Script auxiliar de base de datos inicial (Esfuerzo: 5 min).
+                </li>
+                <li class="p-2.5 bg-slate-800/60 rounded-lg border border-slate-700/60">
+                  <strong class="text-amber-300 block font-mono">src/utils/imagenesComprobante.js (L15)</strong>
+                  Simplify regular expression to reduce runtime (super-linear performance por backtracking). (Esfuerzo: 20 min).
+                </li>
+                <li class="p-2.5 bg-slate-800/60 rounded-lg border border-slate-700/60">
+                  <strong class="text-amber-300 block font-mono">src/utils/imagenesComprobante.js (L15)</strong>
+                  Regla de optimización regex complementaria en validador de extensiones de voucher (Esfuerzo: 20 min).
+                </li>
+              </ul>
+              <div class="p-2.5 bg-emerald-950/30 text-emerald-400 rounded-lg border border-emerald-500/20 text-[11px]">
+                Impacto en producción: Ninguno de los 3 hallazgos impide la ejecución ni compromete transacciones.
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // 11: CRITERIO 2 - SONARQUBE IT4 FRONTEND
+      {
+        section: "Criterio 2: Calidad de Código (Peso Máx: 04)",
+        title: "2.4 Análisis SonarQube IT4 - Frontend React SPA (Docker)",
+        badge: "Inspección de Cierre en Producción",
+        content: `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 h-full items-center">
+            <div class="lg:col-span-6 space-y-3">
+              <div class="p-4 bg-slate-900 rounded-2xl border border-slate-800 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-mono text-slate-400">katetoys-frontend-profesional</span>
+                  <span class="px-2.5 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-bold rounded-lg text-xs">
+                    <i class="fa-solid fa-check"></i> PASSED
+                  </span>
+                </div>
+                <div class="text-2xl font-extrabold text-white">11,649 <span class="text-sm font-normal text-slate-400">Lines of Code (67 archivos)</span></div>
+                <div class="text-xs text-slate-400">1,028 funciones • 2,992 sentencias analizadas en Docker</div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div class="p-3.5 bg-slate-900 rounded-xl border border-emerald-500/30">
+                  <div class="text-[11px] text-slate-400 uppercase font-mono">Mantenibilidad</div>
+                  <div class="text-2xl font-bold text-emerald-400 mt-1">Rating A</div>
+                  <div class="text-xs text-emerald-300 font-semibold mt-1">0 smells • 0 deuda técnica</div>
+                  <div class="text-[10px] text-slate-400 mt-0.5">Se eliminaron los 18 smells de IT3</div>
+                </div>
+
+                <div class="p-3.5 bg-slate-900 rounded-xl border border-emerald-500/30">
+                  <div class="text-[11px] text-slate-400 uppercase font-mono">Duplicación</div>
+                  <div class="text-2xl font-bold text-emerald-400 mt-1">4.3%</div>
+                  <div class="text-xs text-emerald-300 font-semibold mt-1">540 líneas (14 arch.)</div>
+                  <div class="text-[10px] text-slate-400 mt-0.5">Mejoró frente al 4.5% de IT3</div>
+                </div>
+              </div>
+
+              <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800 flex justify-between items-center text-xs">
+                <div>
+                  <div class="text-slate-400">Security Hotspots</div>
+                  <div class="text-base font-bold text-emerald-400">0 pendientes (Rating A)</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-slate-400">Vulnerabilidades</div>
+                  <div class="text-base font-bold text-amber-400">1 issue menor (Rating C)</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 bg-slate-900 p-5 rounded-2xl border border-slate-800 space-y-3">
+              <div class="flex items-center justify-between pb-2 border-b border-slate-800">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-amber-400 font-mono">
+                  <i class="fa-solid fa-code-compare"></i> Fiabilidad: Rating C (28 Issues • 2h 17m)
+                </h4>
+                <span class="text-xs text-slate-400 font-mono">Clean Code JSX</span>
+              </div>
+              <ul class="space-y-2 text-xs">
+                <li class="p-2.5 bg-slate-800/60 rounded-lg border border-slate-700/60">
+                  <strong class="text-slate-200 block">Espaciados ambiguos en JSX:</strong>
+                  SonarQube reporta reglas cosméticas de espaciado tras etiquetas <code>input</code> y <code>select</code> en formularios de administración y checkout.
+                </li>
+                <li class="p-2.5 bg-slate-800/60 rounded-lg border border-slate-700/60">
+                  <strong class="text-slate-200 block">Uso de métodos modernos ECMAScript:</strong>
+                  Recomendación de sustituir llamadas repetitivas de <code>replace()</code> por <code>replaceAll()</code> en formateo de números de teléfono y moneda.
+                </li>
+                <li class="p-2.5 bg-emerald-950/30 rounded-lg border border-emerald-500/20 text-emerald-300">
+                  <strong class="text-emerald-400 block">Refactorización exitosa de Checkout.jsx:</strong>
+                  La función monolítica con 32 puntos de complejidad de IT3 fue modularizada mediante custom hooks, eliminando por completo su code smell.
+                </li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+
+      // 12: CRITERIO 2 - COMPARATIVO SQ IT2 vs IT3 vs IT4
+      {
+        section: "Criterio 2: Calidad de Código (Peso Máx: 04)",
+        title: "2.5 Matriz Comparativa Integral SonarQube (IT2 vs IT3 vs IT4)",
+        badge: "Evolución en las 3 Iteraciones",
+        content: `
+          <div class="space-y-4 h-full flex flex-col justify-between">
+            <div class="overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-800 text-slate-300 font-mono uppercase">
+                  <tr>
+                    <th class="p-3">Métrica SQALE</th>
+                    <th class="p-3 text-center">Backend IT2</th>
+                    <th class="p-3 text-center">Backend IT3</th>
+                    <th class="p-3 text-center bg-slate-800/80">Backend IT4</th>
+                    <th class="p-3 text-center">Frontend IT2</th>
+                    <th class="p-3 text-center">Frontend IT3</th>
+                    <th class="p-3 text-center bg-slate-800/80">Frontend IT4</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800 text-slate-300 font-mono text-[11px]">
+                  <tr>
+                    <td class="p-3 font-semibold text-white font-sans">Quality Gate Status</td>
+                    <td class="p-3 text-center text-emerald-400">Passed</td>
+                    <td class="p-3 text-center text-emerald-400">Passed</td>
+                    <td class="p-3 text-center text-emerald-400 font-bold bg-slate-800/40">PASSED</td>
+                    <td class="p-3 text-center text-emerald-400">Passed</td>
+                    <td class="p-3 text-center text-emerald-400">Passed</td>
+                    <td class="p-3 text-center text-emerald-400 font-bold bg-slate-800/40">PASSED</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-white font-sans">Líneas de Código (LOC)</td>
+                    <td class="p-3 text-center">8,227</td>
+                    <td class="p-3 text-center">8,249</td>
+                    <td class="p-3 text-center font-bold text-white bg-slate-800/40">8,249</td>
+                    <td class="p-3 text-center">11,048</td>
+                    <td class="p-3 text-center">11,121</td>
+                    <td class="p-3 text-center font-bold text-white bg-slate-800/40">11,649</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-white font-sans">Code Smells Abiertos</td>
+                    <td class="p-3 text-center">17</td>
+                    <td class="p-3 text-center text-amber-400">20</td>
+                    <td class="p-3 text-center font-bold text-emerald-400 bg-slate-800/40">0 (100% rem)</td>
+                    <td class="p-3 text-center">14</td>
+                    <td class="p-3 text-center text-amber-400">18</td>
+                    <td class="p-3 text-center font-bold text-emerald-400 bg-slate-800/40">0 (100% rem)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-white font-sans">Deuda Técnica</td>
+                    <td class="p-3 text-center">1h 24m</td>
+                    <td class="p-3 text-center text-amber-400">2h 10m</td>
+                    <td class="p-3 text-center font-bold text-emerald-400 bg-slate-800/40">0 min</td>
+                    <td class="p-3 text-center">1h 33m</td>
+                    <td class="p-3 text-center text-amber-400">2h 02m</td>
+                    <td class="p-3 text-center font-bold text-emerald-400 bg-slate-800/40">0 min</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-white font-sans">Densidad Duplicación</td>
+                    <td class="p-3 text-center">2.9%</td>
+                    <td class="p-3 text-center">2.9%</td>
+                    <td class="p-3 text-center text-emerald-400 bg-slate-800/40">2.9%</td>
+                    <td class="p-3 text-center">4.5%</td>
+                    <td class="p-3 text-center">4.5%</td>
+                    <td class="p-3 text-center text-emerald-400 bg-slate-800/40">4.3%</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-white font-sans">Security Hotspots</td>
+                    <td class="p-3 text-center text-rose-400">2</td>
+                    <td class="p-3 text-center text-rose-400">2</td>
+                    <td class="p-3 text-center font-bold text-emerald-400 bg-slate-800/40">0 (Rating A)</td>
+                    <td class="p-3 text-center text-emerald-400">0</td>
+                    <td class="p-3 text-center text-emerald-400">0</td>
+                    <td class="p-3 text-center font-bold text-emerald-400 bg-slate-800/40">0 (Rating A)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="p-4 bg-emerald-950/20 border border-emerald-500/30 rounded-xl flex items-center justify-between text-xs">
+              <div class="space-y-0.5">
+                <span class="font-bold text-emerald-300">Conclusión Evolutiva:</span>
+                <p class="text-slate-300">La deuda técnica se redujo a cero (0 min) en ambos proyectos al cierre de IT4, garantizando que el sistema pase a UAT con máxima mantenibilidad.</p>
+              </div>
+              <div class="text-right pl-4">
+                <span class="text-2xl font-extrabold text-emerald-400 font-mono">0 min</span>
+                <span class="block text-[10px] text-slate-400 uppercase">Deuda Técnica Final</span>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // 13: CRITERIO 2 - REMEDIACIONES Y ACCIONES
+      {
+        section: "Criterio 2: Calidad de Código (Peso Máx: 04)",
+        title: "2.6 Interpretación de Métricas y Acciones Correctivas Aplicadas",
+        badge: "Ingeniería de Refactorización",
+        content: `
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 h-full items-stretch">
+            <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-mono font-bold text-rose-400 uppercase flex items-center gap-1.5 mb-2">
+                  <i class="fa-solid fa-code-fork"></i> Checkout.jsx (Front)
+                </span>
+                <h4 class="text-sm font-bold text-white mb-2">Complejidad Cognitiva de 32 a 12 pts</h4>
+                <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                  <strong>Problema IT3:</strong> Concentración de selección de pasarela, cálculo de flete distrital y validación de comprobante en un solo componente.
+                </p>
+                <div class="p-2.5 bg-slate-800/60 rounded border border-slate-700/60 text-xs text-emerald-300">
+                  <strong>Remediación IT4:</strong> Extracción de lógica hacia el custom hook <code>useCheckoutPayment()</code> y componentes desacoplados.
+                </div>
+              </div>
+              <span class="text-[11px] font-mono text-emerald-400 pt-3 border-t border-slate-800">Smell resuelto (0 deuda)</span>
+            </div>
+
+            <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-mono font-bold text-amber-400 uppercase flex items-center gap-1.5 mb-2">
+                  <i class="fa-solid fa-database"></i> pedido.controller.js (Back)
+                </span>
+                <h4 class="text-sm font-bold text-white mb-2">Modularización de Transacciones</h4>
+                <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                  <strong>Problema IT3:</strong> Funciones anidadas a más de 4 niveles y operadores ternarios complejos en <code>src/utils/transacciones.js</code>.
+                </p>
+                <div class="p-2.5 bg-slate-800/60 rounded border border-slate-700/60 text-xs text-emerald-300">
+                  <strong>Remediación IT4:</strong> Aplanamiento de promesas mediante <code>async/await</code> y modularización en el servicio de pedidos.
+                </div>
+              </div>
+              <span class="text-[11px] font-mono text-emerald-400 pt-3 border-t border-slate-800">Smell resuelto (0 deuda)</span>
+            </div>
+
+            <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-mono font-bold text-blue-400 uppercase flex items-center gap-1.5 mb-2">
+                  <i class="fa-solid fa-shield-halved"></i> Auditoría de Hotspots
+                </span>
+                <h4 class="text-sm font-bold text-white mb-2">Auditoría de Seguridad Cerrada</h4>
+                <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                  <strong>Problema IT3:</strong> 2 Security Hotspots pendientes en endpoints de autenticación y carga de comprobantes en el backend.
+                </p>
+                <div class="p-2.5 bg-slate-800/60 rounded border border-slate-700/60 text-xs text-emerald-300">
+                  <strong>Remediación IT4:</strong> Revisión e inspección formal en SonarQube, marcándolos como seguros (Calificación A).
+                </div>
+              </div>
+              <span class="text-[11px] font-mono text-emerald-400 pt-3 border-t border-slate-800">0 Hotspots pendientes</span>
+            </div>
+          </div>
+        `
+      },
+
+      // 14: CRITERIO 2 - EVALUACIÓN FINAL Y PONDERACIÓN
+      {
+        section: "Criterio 2: Calidad de Código (Peso Máx: 04)",
+        title: "2.7 Evaluación de la Última Iteración, Calificación y Dictamen",
+        badge: "Cierre del Criterio 2",
+        content: `
+          <div class="space-y-6 h-full flex flex-col justify-between">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 text-center">
+                <div class="text-[11px] text-slate-400 uppercase font-mono">Líneas de Código Evaluadas</div>
+                <div class="text-2xl font-extrabold text-white mt-1">19,898 LOC</div>
+                <div class="text-xs text-brand-400 font-mono mt-1">143 Archivos analizados</div>
+              </div>
+              <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 text-center">
+                <div class="text-[11px] text-slate-400 uppercase font-mono">Deuda Técnica Remanente</div>
+                <div class="text-2xl font-extrabold text-emerald-400 mt-1">0 Minutos</div>
+                <div class="text-xs text-emerald-300 font-mono mt-1">Ratio SQALE: 0.0%</div>
+              </div>
+              <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 text-center">
+                <div class="text-[11px] text-slate-400 uppercase font-mono">Densidad Duplicación</div>
+                <div class="text-2xl font-extrabold text-emerald-400 mt-1">3.6% Prom.</div>
+                <div class="text-xs text-slate-400 font-mono mt-1">Umbral: &lt; 10.0%</div>
+              </div>
+              <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 text-center">
+                <div class="text-[11px] text-slate-400 uppercase font-mono">Quality Gate Global</div>
+                <div class="text-2xl font-extrabold text-emerald-400 mt-1">PASSED</div>
+                <div class="text-xs text-emerald-300 font-mono mt-1">Aprobado en Docker</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+              <div class="md:col-span-4 bg-emerald-950/30 p-5 rounded-2xl border border-emerald-500/30 flex flex-col justify-between">
+                <div>
+                  <div class="text-xs text-emerald-400 uppercase font-mono font-bold">Puntaje Asignado Criterio 2</div>
+                  <div class="text-4xl font-extrabold text-white my-2">3.70 <span class="text-lg text-emerald-400 font-normal">/ 04.00 pts</span></div>
+                  <div class="inline-block px-2.5 py-1 bg-emerald-500/20 text-emerald-300 text-xs rounded-full font-bold">
+                    92.5% DE CUMPLIMIENTO
+                  </div>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-3 pt-3 border-t border-emerald-500/20">
+                  Deducción menor (0.30 pts) por observaciones de fiabilidad cosméticas en JSX y regex.
+                </p>
+              </div>
+
+              <div class="md:col-span-4 bg-slate-900 p-5 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                <div>
+                  <div class="text-xs text-brand-400 uppercase font-mono font-bold flex items-center gap-1.5">
+                    <i class="fa-solid fa-circle-check"></i> Conclusión Técnica
+                  </div>
+                  <h4 class="text-base font-bold text-white mt-1 mb-2">Conclusión Positiva</h4>
+                  <p class="text-xs text-slate-300 leading-relaxed">
+                    Código de alta mantenibilidad, modularizado y sin brechas de seguridad críticas. La eliminación del 100% de la deuda técnica garantiza pase seguro a la fase de pruebas usuarias.
+                  </p>
+                </div>
+                <span class="text-[11px] text-slate-400">Software estable y estructurado.</span>
+              </div>
+
+              <div class="md:col-span-4 bg-slate-900 p-5 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                <div>
+                  <div class="text-xs text-indigo-400 uppercase font-mono font-bold flex items-center gap-1.5">
+                    <i class="fa-solid fa-lightbulb"></i> Recomendación
+                  </div>
+                  <h4 class="text-base font-bold text-white mt-1 mb-2">Automatización CI/CD</h4>
+                  <p class="text-xs text-slate-300 leading-relaxed">
+                    Integrar la generación automática del reporte <code>coverage/lcov.info</code> desde Jest en el pipeline de GitHub Actions antes de disparar el análisis estático.
+                  </p>
+                </div>
+                <span class="text-[11px] text-slate-400">Mejora continua en despliegue.</span>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // 15: CRITERIO 3 - PRUEBAS FUNCIONALES IT3 / IT4 (EXACTO AL EXCEL)
+      {
+        section: "Criterio 3: Pruebas Funcionales (Peso Máx: 04)",
+        title: "3.1 Informe Resumen de Pruebas Funcionales - Sistema KateToys",
+        badge: "Consolidado de Casos de Prueba (Excel)",
+        content: `
+          <div class="space-y-4 h-full flex flex-col justify-between">
+            <p class="text-sm text-slate-300">
+              Consolidado de Casos de Prueba, Condiciones y Defectos evaluados sobre los 5 CUS del núcleo transaccional (Matriz <code>DisenoCasosPrueba_KateToys_IT4.xlsx</code>):
+            </p>
+
+            <div class="overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-800 text-slate-300 font-mono uppercase">
+                  <tr>
+                    <th class="p-3">Código CUS</th>
+                    <th class="p-3">Nombre del Caso de Uso Probado</th>
+                    <th class="p-3 text-center">Casos de Prueba</th>
+                    <th class="p-3 text-center">Condiciones OK</th>
+                    <th class="p-3 text-center">Errores IT3 (Detectados)</th>
+                    <th class="p-3 text-center bg-emerald-950/40 text-emerald-300">Errores IT4 (Remanentes)</th>
+                    <th class="p-3 text-center bg-emerald-950/40 text-emerald-300">% Éxito IT4</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800 text-slate-300">
+                  <tr class="hover:bg-slate-800/40">
+                    <td class="p-3 font-mono text-brand-400 font-bold">CUS01</td>
+                    <td class="p-3 font-medium text-white">Administrar Catálogo y Productos</td>
+                    <td class="p-3 text-center font-mono">12</td>
+                    <td class="p-3 text-center font-mono">12</td>
+                    <td class="p-3 text-center font-mono text-amber-400 font-bold">3</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-bold bg-emerald-950/20">0</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-bold bg-emerald-950/20">100.0%</td>
+                  </tr>
+                  <tr class="hover:bg-slate-800/40">
+                    <td class="p-3 font-mono text-brand-400 font-bold">CUS04</td>
+                    <td class="p-3 font-medium text-white">Registrar Compra a Proveedor</td>
+                    <td class="p-3 text-center font-mono">12</td>
+                    <td class="p-3 text-center font-mono">12</td>
+                    <td class="p-3 text-center font-mono text-rose-400 font-bold">4</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-bold bg-emerald-950/20">0</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-bold bg-emerald-950/20">100.0%</td>
+                  </tr>
+                  <tr class="hover:bg-slate-800/40">
+                    <td class="p-3 font-mono text-brand-400 font-bold">CUS05</td>
+                    <td class="p-3 font-medium text-white">Recepción y Validación Mercadería</td>
+                    <td class="p-3 text-center font-mono">10</td>
+                    <td class="p-3 text-center font-mono">10</td>
+                    <td class="p-3 text-center font-mono text-amber-400 font-bold">3</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-bold bg-emerald-950/20">0</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-bold bg-emerald-950/20">100.0%</td>
+                  </tr>
+                  <tr class="hover:bg-slate-800/40">
+                    <td class="p-3 font-mono text-brand-400 font-bold">CUS07</td>
+                    <td class="p-3 font-medium text-white">Carrito de Compras y Checkout</td>
+                    <td class="p-3 text-center font-mono">12</td>
+                    <td class="p-3 text-center font-mono">12</td>
+                    <td class="p-3 text-center font-mono text-rose-400 font-bold">5</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-bold bg-emerald-950/20">0</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-bold bg-emerald-950/20">100.0%</td>
+                  </tr>
+                  <tr class="hover:bg-slate-800/40">
+                    <td class="p-3 font-mono text-brand-400 font-bold">CUS08</td>
+                    <td class="p-3 font-medium text-white">Registro y Validación de Pagos / Voucher</td>
+                    <td class="p-3 text-center font-mono">10</td>
+                    <td class="p-3 text-center font-mono">10</td>
+                    <td class="p-3 text-center font-mono text-rose-400 font-bold">4</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-bold bg-emerald-950/20">0</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-bold bg-emerald-950/20">100.0%</td>
+                  </tr>
+                  <tr class="bg-slate-800/80 font-bold text-white border-t-2 border-slate-700">
+                    <td colspan="2" class="p-3 text-slate-200">TOTAL Consolidado Pruebas Funcionales KateToys</td>
+                    <td class="p-3 text-center font-mono text-emerald-400">56</td>
+                    <td class="p-3 text-center font-mono text-emerald-400">56</td>
+                    <td class="p-3 text-center font-mono text-rose-400 font-bold">19</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-bold bg-emerald-950/40">0</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-bold bg-emerald-950/40">100.0%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="p-3.5 bg-slate-900 border border-slate-800 rounded-xl text-xs text-slate-300 flex justify-between items-center">
+              <span class="flex items-center gap-2">
+                <i class="fa-solid fa-file-excel text-emerald-400"></i>
+                <span>Trazabilidad 1 a 1: <strong>1 Caso de Prueba = 1 Condición Evaluada</strong> (56 CP = 56 Condiciones OK).</span>
+              </span>
+              <span class="text-emerald-400 font-mono font-bold bg-emerald-500/10 px-2 py-1 rounded border border-emerald-500/20">
+                100.0% Conforme en IT4
+              </span>
+            </div>
+          </div>
+        `
+      },
+
+      // 16: CRITERIO 3 - INCIDENCIAS IT3 Y CRITICIDAD (EXACTO AL EXCEL)
+      {
+        section: "Criterio 3: Pruebas Funcionales (Peso Máx: 04)",
+        title: "3.2 Incidencias Detectadas en IT3 por Severidad y Casos Críticos",
+        badge: "Distribución de Defectos (Excel SIOSEC/KateToys)",
+        content: `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 h-full items-center">
+            <div class="lg:col-span-6 space-y-4">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 font-mono">
+                <i class="fa-solid fa-chart-pie text-brand-400 mr-1.5"></i> Distribución de las 19 Incidencias en IT3
+              </h4>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="bg-rose-950/30 p-4 rounded-xl border border-rose-500/30">
+                  <span class="text-xs text-rose-400 font-mono uppercase font-bold">Bloqueantes (S1)</span>
+                  <div class="text-3xl font-extrabold text-white mt-1">4 Defectos</div>
+                  <span class="text-[11px] text-rose-300 mt-1 block">Afectaron compras y stock</span>
+                </div>
+                <div class="bg-amber-950/30 p-4 rounded-xl border border-amber-500/30">
+                  <span class="text-xs text-amber-400 font-mono uppercase font-bold">Críticas (S2)</span>
+                  <div class="text-3xl font-extrabold text-white mt-1">6 Defectos</div>
+                  <span class="text-[11px] text-amber-300 mt-1 block">Filtros y subida voucher</span>
+                </div>
+                <div class="bg-indigo-950/30 p-4 rounded-xl border border-indigo-500/30">
+                  <span class="text-xs text-indigo-400 font-mono uppercase font-bold">Altas / Medias (S3)</span>
+                  <div class="text-3xl font-extrabold text-white mt-1">5 Defectos</div>
+                  <span class="text-[11px] text-indigo-300 mt-1 block">Cálculos de flete distrital</span>
+                </div>
+                <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+                  <span class="text-xs text-slate-400 font-mono uppercase font-bold">Bajas / UI (S4)</span>
+                  <div class="text-3xl font-extrabold text-slate-200 mt-1">4 Defectos</div>
+                  <span class="text-[11px] text-slate-400 mt-1 block">Formatos y espaciados</span>
+                </div>
+              </div>
+              <div class="p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs flex justify-between text-slate-300 font-mono">
+                <span>Estado IT3 inicial:</span>
+                <span class="text-amber-400 font-bold">8 Abiertas • 4 En Corrección • 7 Cerradas</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 bg-slate-900 p-5 rounded-2xl border border-slate-800 space-y-3">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-rose-400 font-mono pb-2 border-b border-slate-800">
+                <i class="fa-solid fa-triangle-exclamation"></i> 03 Incidencias Más Críticas Identificadas en IT3
+              </h4>
+              <ul class="space-y-2.5 text-xs">
+                <li class="p-3 bg-slate-800/60 rounded-xl border border-slate-700/60">
+                  <strong class="text-rose-300 block font-semibold mb-0.5">INC-01 (CUS04 / CUS05 - Bloqueante): Descuadre en Kardex</strong>
+                  El stock disponible se incrementaba inmediatamente al generar la orden de compra, omitiendo la validación física en recepción conforme de almacén.
+                </li>
+                <li class="p-3 bg-slate-800/60 rounded-xl border border-slate-700/60">
+                  <strong class="text-rose-300 block font-semibold mb-0.5">INC-02 (CUS08 - Crítica): Carga de Comprobante / Voucher</strong>
+                  La consola de auditoría del administrador colapsaba con pantalla blanca al procesar comprobantes bancarios en formato PDF o imágenes con extensión no sanitizada.
+                </li>
+                <li class="p-3 bg-slate-800/60 rounded-xl border border-slate-700/60">
+                  <strong class="text-amber-300 block font-semibold mb-0.5">INC-03 (CUS07 - Crítica): Reserva de Stock sin Timeout</strong>
+                  El stock quedaba bloqueado indefinidamente cuando un usuario abandonaba el checkout sin concretar la pasarela, impidiendo la compra a otros clientes.
+                </li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+
+      // 17: CRITERIO 3 - PRUEBAS FUNCIONALES IT4 (EXACTO AL EXCEL)
+      {
+        section: "Criterio 3: Pruebas Funcionales (Peso Máx: 04)",
+        title: "3.3 Resumen de la Prueba Funcional - 4ta Iteración (IT4)",
+        badge: "Re-Testing y Verificación de Cierre (Excel)",
+        content: `
+          <div class="space-y-4 h-full flex flex-col justify-between">
+            <p class="text-sm text-slate-300">
+              Ejecución formal de pruebas de regresión y verificación de cierre sobre los mismos 5 CUS tras las correcciones de software:
+            </p>
+
+            <div class="overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-800 text-slate-300 font-mono uppercase">
+                  <tr>
+                    <th class="p-3">Código CUS</th>
+                    <th class="p-3">Nombre del Caso de Uso Probado</th>
+                    <th class="p-3 text-center">Casos Ejecutados</th>
+                    <th class="p-3 text-center">Condiciones</th>
+                    <th class="p-3 text-center">Condiciones OK (IT4)</th>
+                    <th class="p-3 text-center">Incidencias Abiertas</th>
+                    <th class="p-3 text-center">% Éxito IT4</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800 text-slate-300">
+                  <tr class="hover:bg-slate-800/30">
+                    <td class="p-3 font-mono text-brand-400 font-bold">CUS01</td>
+                    <td class="p-3 font-medium text-white">Administrar Catálogo y Productos</td>
+                    <td class="p-3 text-center font-mono">12 CP</td>
+                    <td class="p-3 text-center font-mono">12</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-bold">12</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-bold">0</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-semibold">100.0%</td>
+                  </tr>
+                  <tr class="hover:bg-slate-800/30">
+                    <td class="p-3 font-mono text-brand-400 font-bold">CUS04</td>
+                    <td class="p-3 font-medium text-white">Registrar Compra a Proveedor</td>
+                    <td class="p-3 text-center font-mono">12 CP</td>
+                    <td class="p-3 text-center font-mono">12</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-bold">12</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-bold">0</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-semibold">100.0%</td>
+                  </tr>
+                  <tr class="hover:bg-slate-800/30">
+                    <td class="p-3 font-mono text-brand-400 font-bold">CUS05</td>
+                    <td class="p-3 font-medium text-white">Recepción y Validación Mercadería</td>
+                    <td class="p-3 text-center font-mono">10 CP</td>
+                    <td class="p-3 text-center font-mono">10</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-bold">10</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-bold">0</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-semibold">100.0%</td>
+                  </tr>
+                  <tr class="hover:bg-slate-800/30">
+                    <td class="p-3 font-mono text-brand-400 font-bold">CUS07</td>
+                    <td class="p-3 font-medium text-white">Carrito de Compras y Checkout</td>
+                    <td class="p-3 text-center font-mono">12 CP</td>
+                    <td class="p-3 text-center font-mono">12</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-bold">12</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-bold">0</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-semibold">100.0%</td>
+                  </tr>
+                  <tr class="hover:bg-slate-800/30">
+                    <td class="p-3 font-mono text-brand-400 font-bold">CUS08</td>
+                    <td class="p-3 font-medium text-white">Registro y Validación de Pagos / Voucher</td>
+                    <td class="p-3 text-center font-mono">10 CP</td>
+                    <td class="p-3 text-center font-mono">10</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-bold">10</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-bold">0</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-semibold">100.0%</td>
+                  </tr>
+                  <tr class="bg-emerald-950/30 font-bold text-white border-t border-emerald-500/40">
+                    <td colspan="2" class="p-3 text-emerald-300">TOTAL Consolidado Pruebas Funcionales KateToys</td>
+                    <td class="p-3 text-center font-mono text-emerald-400">56 CP</td>
+                    <td class="p-3 text-center font-mono text-emerald-400">56</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-bold">56 (100.0%)</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-bold">0 Abiertas</td>
+                    <td class="p-3 text-center font-mono text-emerald-400">100.0% ÉXITO</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="p-3 bg-emerald-950/30 border border-emerald-500/30 rounded-xl text-xs text-emerald-300 flex justify-between items-center">
+              <span>Resultado de Regresión: <strong class="text-white">56 de 56 Casos de Prueba con veredicto OK</strong></span>
+              <span class="font-bold"><i class="fa-solid fa-check-double"></i> 0 Defectos Remanentes Activos</span>
+            </div>
+          </div>
+        `
+      },
+
+      // 18: CRITERIO 3 - CIERRE DE DEFECTOS IT4 (EXACTO AL EXCEL)
+      {
+        section: "Criterio 3: Pruebas Funcionales (Peso Máx: 04)",
+        title: "3.4 Cierre y Subsanación Total de Incidencias en la IT4",
+        badge: "Resolución de Defectos (Excel SIOSEC/KateToys)",
+        content: `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 h-full items-center">
+            <div class="lg:col-span-5 bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-4">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 font-mono">
+                <i class="fa-solid fa-clipboard-check text-emerald-400 mr-1.5"></i> Estado de Incidencias en IT4
+              </h4>
+              <div class="space-y-3">
+                <div class="p-4 bg-emerald-950/30 rounded-xl border border-emerald-500/30">
+                  <div class="text-xs text-emerald-400 font-mono uppercase font-bold">Incidencias Subsanadas</div>
+                  <div class="text-3xl font-extrabold text-white mt-1">19 de 19</div>
+                  <span class="text-xs text-emerald-300 font-semibold block mt-1">100.0% de Defectos Cerrados</span>
+                </div>
+                <div class="p-4 bg-slate-800/40 rounded-xl border border-slate-800">
+                  <div class="text-xs text-slate-400 font-mono uppercase font-bold">Defectos Bloqueantes Activos</div>
+                  <div class="text-3xl font-extrabold text-emerald-400 mt-1">0 Defectos</div>
+                  <span class="text-xs text-slate-400 block mt-1">Cero riesgo de paralización en compras/ventas</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-3">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-brand-400 font-mono">
+                <i class="fa-solid fa-check-double"></i> Verificación de Cierre de Casos Críticos
+              </h4>
+              <div class="space-y-2.5 text-xs">
+                <div class="p-3 bg-slate-900 rounded-xl border border-emerald-500/30">
+                  <div class="flex items-center justify-between text-emerald-400 font-bold mb-1">
+                    <span>Cierre INC-01: Control Estricto de Kardex</span>
+                    <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded font-mono">VERIFICADO</span>
+                  </div>
+                  <p class="text-slate-300">Se reprogramó la transacción: las unidades compradas pasan a inventario físico únicamente cuando el administrador aprueba la recepción conforme.</p>
+                </div>
+
+                <div class="p-3 bg-slate-900 rounded-xl border border-emerald-500/30">
+                  <div class="flex items-center justify-between text-emerald-400 font-bold mb-1">
+                    <span>Cierre INC-02: Soporte Multiformato en Vouchers</span>
+                    <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded font-mono">VERIFICADO</span>
+                  </div>
+                  <p class="text-slate-300">Se integró renderizador seguro en React para previsualizar vouchers en PDF, PNG y JPG con validación de hash y tamaño máximo.</p>
+                </div>
+
+                <div class="p-3 bg-slate-900 rounded-xl border border-emerald-500/30">
+                  <div class="flex items-center justify-between text-emerald-400 font-bold mb-1">
+                    <span>Cierre INC-03: Timeout de Reserva en Checkout</span>
+                    <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded font-mono">VERIFICADO</span>
+                  </div>
+                  <p class="text-slate-300">Implementación de job de expiración que libera automáticamente las unidades reservadas tras 15 minutos de inactividad del comprador.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // 19: CRITERIO 3 - COMPARATIVO IT3 vs IT4 (EXACTO AL EXCEL)
+      {
+        section: "Criterio 3: Pruebas Funcionales (Peso Máx: 04)",
+        title: "3.5 Cuadro Comparativo de Calidad Funcional (IT3 vs. IT4)",
+        badge: "Evolución por Severidad y Éxito",
+        content: `
+          <div class="space-y-5 h-full flex flex-col justify-between">
+            <div class="overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-800 text-slate-300 font-mono uppercase">
+                  <tr>
+                    <th class="p-3">Indicador de Prueba Funcional</th>
+                    <th class="p-3 text-center">3ra Iteración (IT3)</th>
+                    <th class="p-3 text-center">4ta Iteración (IT4)</th>
+                    <th class="p-3 text-center">Variación</th>
+                    <th class="p-3">Interpretación de Calidad</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800 text-slate-300">
+                  <tr>
+                    <td class="p-3 font-semibold text-white">Casos de Prueba Ejecutados</td>
+                    <td class="p-3 text-center font-mono">56 CP</td>
+                    <td class="p-3 text-center font-mono font-bold text-white">56 CP</td>
+                    <td class="p-3 text-center font-mono text-slate-400">0</td>
+                    <td class="p-3 text-slate-300">Cobertura integral de 5 CUS críticos</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-white">Condiciones de Prueba Evaluadas</td>
+                    <td class="p-3 text-center font-mono">56</td>
+                    <td class="p-3 text-center font-mono font-bold text-white">56</td>
+                    <td class="p-3 text-center font-mono text-slate-400">0</td>
+                    <td class="p-3 text-slate-300">1 condición estricta por cada caso</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-white">Condiciones Conformes (OK)</td>
+                    <td class="p-3 text-center font-mono text-amber-400">37 (66.1%)</td>
+                    <td class="p-3 text-center font-mono font-bold text-emerald-400">56 (100.0%)</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-bold">+33.9%</td>
+                    <td class="p-3 text-emerald-400 font-bold">100% de escenarios conformes</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-white">Incidencias Bloqueantes (S1)</td>
+                    <td class="p-3 text-center font-mono text-rose-400">4</td>
+                    <td class="p-3 text-center font-mono font-bold text-emerald-400">0</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-bold">-4</td>
+                    <td class="p-3 text-emerald-400">Cero fallos en compras y stock</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-white">Incidencias Críticas (S2)</td>
+                    <td class="p-3 text-center font-mono text-rose-400">6</td>
+                    <td class="p-3 text-center font-mono font-bold text-emerald-400">0</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-bold">-6</td>
+                    <td class="p-3 text-emerald-400">Flujo transaccional estabilizado</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-white">Incidencias Remanentes Activas</td>
+                    <td class="p-3 text-center font-mono text-rose-400 font-bold">19 defectos</td>
+                    <td class="p-3 text-center font-mono font-bold text-emerald-400">0 defectos</td>
+                    <td class="p-3 text-center font-mono text-emerald-400 font-bold">-19</td>
+                    <td class="p-3 text-emerald-400 font-bold">100% de defectos subsanados</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 text-xs">
+              <div class="p-3.5 bg-slate-900 border border-slate-800 rounded-xl">
+                <span class="text-slate-400">Eficacia Final de Pruebas:</span>
+                <div class="text-xl font-bold text-emerald-400 mt-0.5">100.0% de Efectividad</div>
+              </div>
+              <div class="p-3.5 bg-slate-900 border border-slate-800 rounded-xl">
+                <span class="text-slate-400">Estabilidad para Pase:</span>
+                <div class="text-xl font-bold text-white mt-0.5">Apta para Pruebas UAT</div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // 20: CRITERIO 3 - EVALUACIÓN FINAL Y PONDERACIÓN
+      {
+        section: "Criterio 3: Pruebas Funcionales (Peso Máx: 04)",
+        title: "3.6 Evaluación de la Última Iteración, Calificación y Dictamen",
+        badge: "Cierre del Criterio 3",
+        content: `
+          <div class="space-y-6 h-full flex flex-col justify-between">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 text-center">
+                <div class="text-[11px] text-slate-400 uppercase font-mono">Casos de Prueba</div>
+                <div class="text-2xl font-extrabold text-white mt-1">56 Escenarios</div>
+                <div class="text-xs text-brand-400 font-mono mt-1">5 CUS Críticos</div>
+              </div>
+              <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 text-center">
+                <div class="text-[11px] text-slate-400 uppercase font-mono">Condiciones Validadas</div>
+                <div class="text-2xl font-extrabold text-white mt-1">56 Puntos</div>
+                <div class="text-xs text-slate-400 font-mono mt-1">100% Verificadas</div>
+              </div>
+              <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 text-center">
+                <div class="text-[11px] text-slate-400 uppercase font-mono">Defectos Abiertos</div>
+                <div class="text-2xl font-extrabold text-emerald-400 mt-1">0 Defectos</div>
+                <div class="text-xs text-emerald-300 font-mono mt-1">19 Subsanados</div>
+              </div>
+              <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 text-center">
+                <div class="text-[11px] text-slate-400 uppercase font-mono">Tasa de Aprobación</div>
+                <div class="text-2xl font-extrabold text-emerald-400 mt-1">100.0%</div>
+                <div class="text-xs text-emerald-300 font-mono mt-1">Eficacia Máxima</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+              <div class="md:col-span-4 bg-emerald-950/30 p-5 rounded-2xl border border-emerald-500/30 flex flex-col justify-between">
+                <div>
+                  <div class="text-xs text-emerald-400 uppercase font-mono font-bold">Puntaje Asignado Criterio 3</div>
+                  <div class="text-4xl font-extrabold text-white my-2">4.00 <span class="text-lg text-emerald-400 font-normal">/ 04.00 pts</span></div>
+                  <div class="inline-block px-2.5 py-1 bg-emerald-500/20 text-emerald-300 text-xs rounded-full font-bold">
+                    100.0% DEL PUNTAJE MÁXIMO
+                  </div>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-3 pt-3 border-t border-emerald-500/20">
+                  Justificado por el 100% de condiciones OK y 0 incidencias remanentes.
+                </p>
+              </div>
+
+              <div class="md:col-span-4 bg-slate-900 p-5 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                <div>
+                  <div class="text-xs text-brand-400 uppercase font-mono font-bold flex items-center gap-1.5">
+                    <i class="fa-solid fa-circle-check"></i> Conclusión Funcional
+                  </div>
+                  <h4 class="text-base font-bold text-white mt-1 mb-2">Conclusión Positiva</h4>
+                  <p class="text-xs text-slate-300 leading-relaxed">
+                    Las pruebas funcionales demuestran robustez y confiabilidad en los flujos transaccionales clave. Los controles de stock físico y pagos responden con precisión ante entradas válidas e inválidas.
+                  </p>
+                </div>
+                <span class="text-[11px] text-slate-400">Comportamiento funcional verificado.</span>
+              </div>
+
+              <div class="md:col-span-4 bg-slate-900 p-5 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                <div>
+                  <div class="text-xs text-indigo-400 uppercase font-mono font-bold flex items-center gap-1.5">
+                    <i class="fa-solid fa-lightbulb"></i> Recomendación
+                  </div>
+                  <h4 class="text-base font-bold text-white mt-1 mb-2">Preparación de Staging</h4>
+                  <p class="text-xs text-slate-300 leading-relaxed">
+                    Poblar la base de datos de pruebas en el entorno de staging con un set de datos de prueba representativo para el acompañamiento en la fase de aceptación con los patrocinadores.
+                  </p>
+                </div>
+                <span class="text-[11px] text-slate-400">Garantía de entorno para UAT.</span>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // 21: CERTIFICACIÓN - CONSOLIDADO FINAL
+      {
+        section: "Certificación de Calidad",
+        title: "4.1 Cuadro Consolidado de Evaluación y Calificación Final",
+        badge: "Ponderación Integral",
+        content: `
+          <div class="space-y-6 h-full flex flex-col justify-between">
+            <p class="text-sm text-slate-300">
+              Consolidación cuantitativa de los 3 criterios de calidad ponderados conforme a la rúbrica formal del curso:
+            </p>
+
+            <div class="overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-800 text-slate-300 font-mono uppercase">
+                  <tr>
+                    <th class="p-3">Criterio de Calidad Auditado</th>
+                    <th class="p-3">Base de Evaluación</th>
+                    <th class="p-3 text-center">Peso Máximo</th>
+                    <th class="p-3 text-center">Puntaje Asignado</th>
+                    <th class="p-3 text-center">% Cumplimiento</th>
+                    <th class="p-3">Dictamen Parcial</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800 text-slate-300">
+                  <tr>
+                    <td class="p-3 font-semibold text-white">Criterio 1: Calidad de los Entregables</td>
+                    <td class="p-3 text-slate-400">Listas de Verificación (V&V)</td>
+                    <td class="p-3 text-center font-mono">02.00 pts</td>
+                    <td class="p-3 text-center font-mono font-bold text-emerald-400">2.00 pts</td>
+                    <td class="p-3 text-center font-mono font-bold text-emerald-400">100.0%</td>
+                    <td class="p-3 text-emerald-400 font-semibold"><i class="fa-solid fa-check"></i> Conforme</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-white">Criterio 2: Calidad del Código Fuente</td>
+                    <td class="p-3 text-slate-400">SonarQube en Docker (IT2, IT3, IT4)</td>
+                    <td class="p-3 text-center font-mono">04.00 pts</td>
+                    <td class="p-3 text-center font-mono font-bold text-brand-400">3.70 pts</td>
+                    <td class="p-3 text-center font-mono font-bold text-brand-400">92.5%</td>
+                    <td class="p-3 text-emerald-400 font-semibold"><i class="fa-solid fa-check"></i> Conforme</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-white">Criterio 3: Calidad de Pruebas Funcionales</td>
+                    <td class="p-3 text-slate-400">Plantillas Excel (5 CUS Críticos)</td>
+                    <td class="p-3 text-center font-mono">04.00 pts</td>
+                    <td class="p-3 text-center font-mono font-bold text-emerald-400">4.00 pts</td>
+                    <td class="p-3 text-center font-mono font-bold text-emerald-400">100.0%</td>
+                    <td class="p-3 text-emerald-400 font-semibold"><i class="fa-solid fa-check"></i> Conforme</td>
+                  </tr>
+                  <tr class="bg-slate-800/80 font-bold text-white border-t-2 border-slate-700 text-sm">
+                    <td colspan="2" class="p-3.5">CALIFICACIÓN FINAL CONSOLIDADA</td>
+                    <td class="p-3.5 text-center font-mono text-slate-400">10.00 pts</td>
+                    <td class="p-3.5 text-center font-mono text-emerald-400 text-base">9.70 pts</td>
+                    <td class="p-3.5 text-center font-mono text-emerald-400 text-base">97.0%</td>
+                    <td class="p-3.5 text-emerald-400 font-bold uppercase tracking-wider">APROBADO</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="p-4 bg-emerald-950/30 border border-emerald-500/30 rounded-2xl flex items-center justify-between">
+              <div class="space-y-1">
+                <span class="text-xs text-emerald-400 font-mono font-bold uppercase">Umbral Mínimo para Certificar</span>
+                <div class="text-sm text-slate-200">Exigencia reglamentaria: <strong>Mayor al 70.0% (&gt; 7.00 puntos)</strong></div>
+                <div class="text-xs text-slate-400">El proyecto supera la meta con un margen favorable de +27.0%.</div>
+              </div>
+              <div class="text-right">
+                <div class="text-3xl font-extrabold text-emerald-400 font-mono">97.0%</div>
+                <span class="text-xs font-bold text-emerald-300 uppercase tracking-wider">Nivel de Excelencia</span>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // 22: CERTIFICACIÓN - DICTAMEN DE OTORGAMIENTO
+      {
+        section: "Certificación de Calidad",
+        title: "4.2 Otorgamiento Formal de la Certificación de Calidad",
+        badge: "Resolución del Comité Auditor",
+        content: `
+          <div class="h-full flex flex-col justify-center items-center text-center max-w-3xl mx-auto space-y-6">
+            <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-3xl border border-emerald-500/30 shadow-lg shadow-emerald-500/20">
+              <i class="fa-solid fa-stamp"></i>
+            </div>
+            
+            <div class="space-y-2">
+              <span class="text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest">Dictamen Final de Auditoría</span>
+              <h2 class="text-3xl md:text-4xl font-extrabold text-white">
+                CERTIFICACIÓN DE CALIDAD CONCEDIDA
+              </h2>
+              <p class="text-slate-300 text-sm leading-relaxed max-w-xl mx-auto">
+                Habiendo completado la auditoría integral de la 4ta Iteración, se certifica formalmente que el sistema web transaccional <strong>KateToys V12</strong> cumple rigurosamente con las garantías de calidad técnica, documental y funcional.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 w-full pt-4 border-t border-slate-800">
+              <div class="p-3 bg-slate-900 rounded-xl border border-slate-800">
+                <div class="text-[11px] text-slate-400 uppercase font-mono">Criterio 1 (V&V)</div>
+                <div class="text-base font-bold text-white mt-0.5">2.00 / 2.00</div>
+                <span class="text-[10px] text-emerald-400 font-semibold">100% Levantado</span>
+              </div>
+              <div class="p-3 bg-slate-900 rounded-xl border border-slate-800">
+                <div class="text-[11px] text-slate-400 uppercase font-mono">Criterio 2 (SonarQube)</div>
+                <div class="text-base font-bold text-white mt-0.5">3.70 / 4.00</div>
+                <span class="text-[10px] text-emerald-400 font-semibold">0 Deuda Técnica</span>
+              </div>
+              <div class="p-3 bg-slate-900 rounded-xl border border-slate-800">
+                <div class="text-[11px] text-slate-400 uppercase font-mono">Criterio 3 (Testing)</div>
+                <div class="text-base font-bold text-white mt-0.5">4.00 / 4.00</div>
+                <span class="text-[10px] text-emerald-400 font-semibold">0 Incidencias</span>
+              </div>
+            </div>
+
+            <div class="inline-flex items-center gap-2 px-4 py-2 bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-mono rounded-lg">
+              <i class="fa-solid fa-circle-check text-emerald-400"></i> Estado Oficial: <strong>APTO PARA PASE A FASE UAT</strong>
+            </div>
+          </div>
+        `
+      },
+
+      // 23: CONCLUSIONES
+      {
+        section: "Conclusiones y Recomendaciones",
+        title: "5.1 Conclusiones Finales de Auditoría y Decisión de Pase a UAT",
+        badge: "Decisión Objetiva e Imparcial",
+        content: `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 h-full items-stretch">
+            <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+              <div class="space-y-4">
+                <div class="w-10 h-10 rounded-xl bg-brand-500/10 text-brand-400 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-gavel"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white">Decisión Final de Auditoría</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  De manera objetiva e imparcial, sustentada en el cumplimiento del <strong>97.0%</strong> de los estándares de calidad evaluados:
+                </p>
+                <div class="p-4 bg-emerald-950/30 rounded-xl border border-emerald-500/30 text-xs text-emerald-300 leading-relaxed font-semibold">
+                  SE AUTORIZA EL PASE INMEDIATO DEL SISTEMA KATETOYS A LA FASE DE PRUEBAS DE ACEPTACIÓN USUARIA (UAT).
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                  El sistema no presenta vulnerabilidades bloqueantes, la arquitectura desacoplada garantiza estabilidad y el core de compras e inventario se encuentra 100% verificado.
+                </p>
+              </div>
+              <span class="text-xs text-slate-400 font-mono pt-3 border-t border-slate-800">Dictamen suscrito por el equipo QA</span>
+            </div>
+
+            <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+              <div class="space-y-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-list-check"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white">Pilares del Veredicto Aprobatorio</h3>
+                <ul class="space-y-3 text-xs text-slate-300">
+                  <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i>
+                    <div>
+                      <strong class="text-white block">Trazabilidad de Requisitos (100%):</strong>
+                      Levantamiento total de observaciones de V&V sin discrepancias entre el diseño y la implementación.
+                    </div>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i>
+                    <div>
+                      <strong class="text-white block">Calidad de Código y Deuda Cero:</strong>
+                      Eliminación de los 38 code smells en SonarQube, alcanzando 0 minutos de deuda técnica acumulada.
+                    </div>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i>
+                    <div>
+                      <strong class="text-white block">Solvencia Transaccional:</strong>
+                      56 casos de prueba ejecutados con éxito, confirmando el cierre de los 19 defectos detectados en la IT3.
+                    </div>
+                  </li>
+                </ul>
+              </div>
+              <span class="text-xs text-slate-400 font-mono pt-3 border-t border-slate-800">Conformidad con IEEE 1012</span>
+            </div>
+          </div>
+        `
+      },
+
+      // 24: RECOMENDACIONES
+      {
+        section: "Conclusiones y Recomendaciones",
+        title: "5.2 Recomendaciones Técnicas y Operativas para UAT",
+        badge: "Plan de Acción Preventivo",
+        content: `
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 h-full items-stretch">
+            <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 flex flex-col justify-between">
+              <div>
+                <div class="w-9 h-9 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center text-base mb-3">
+                  <i class="fa-solid fa-user-check"></i>
+                </div>
+                <h4 class="text-sm font-bold text-white mb-2">Acompañamiento en UAT</h4>
+                <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                  Desplegar la versión candidata <code>v2.0-rc</code> en un servidor de staging dedicado y realizar sesiones guiadas con los operadores de almacén y administradores de KateToys.
+                </p>
+                <div class="p-2.5 bg-slate-800/60 rounded text-xs text-slate-300 border border-slate-700/50">
+                  Priorizar escenarios de entrega fallida y recepción parcial de mercadería con usuarios reales.
+                </div>
+              </div>
+              <span class="text-[11px] font-mono text-blue-400 pt-3 border-t border-slate-800">Validación de Usuario</span>
+            </div>
+
+            <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 flex flex-col justify-between">
+              <div>
+                <div class="w-9 h-9 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center text-base mb-3">
+                  <i class="fa-solid fa-code"></i>
+                </div>
+                <h4 class="text-sm font-bold text-white mb-2">Remediación Cosmética</h4>
+                <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                  Aprovechar el ciclo de estabilización para homogeneizar los 28 avisos de espaciado JSX en inputs y aplicar <code>replaceAll()</code> en formateadores de texto.
+                </p>
+                <div class="p-2.5 bg-slate-800/60 rounded text-xs text-slate-300 border border-slate-700/50">
+                  Optimizar la expresión regular en <code>imagenesComprobante.js</code> para mitigar backtracking.
+                </div>
+              </div>
+              <span class="text-[11px] font-mono text-amber-400 pt-3 border-t border-slate-800">Clean Code Frontend</span>
+            </div>
+
+            <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 flex flex-col justify-between">
+              <div>
+                <div class="w-9 h-9 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-base mb-3">
+                  <i class="fa-solid fa-server"></i>
+                </div>
+                <h4 class="text-sm font-bold text-white mb-2">Pipeline de Cobertura CI</h4>
+                <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                  Vincular formalmente la generación del archivo <code>coverage/lcov.info</code> desde Vitest y Jest en el contenedor Docker de SonarQube para registrar la cobertura automatizada.
+                </p>
+                <div class="p-2.5 bg-slate-800/60 rounded text-xs text-slate-300 border border-slate-700/50">
+                  Fijar umbral de cobertura automatizada en &gt; 80% para despliegues continuos a producción.
+                </div>
+              </div>
+              <span class="text-[11px] font-mono text-emerald-400 pt-3 border-t border-slate-800">DevOps & Automatización</span>
+            </div>
+          </div>
+        `
+      },
+
+      // 25: CIERRE Y PREGUNTAS
+      {
+        section: "Conclusiones y Recomendaciones",
+        title: "Sustentación Final de Calidad • KateToys V12",
+        badge: "Fin de la Presentación",
+        content: `
+          <div class="h-full flex flex-col justify-center items-center text-center max-w-2xl mx-auto space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold rounded-full font-mono">
+              <i class="fa-solid fa-certificate"></i> Auditoría Aprobada • 97.0%
+            </div>
+            <h2 class="text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+              ¡Muchas Gracias!
+            </h2>
+            <p class="text-slate-300 text-base leading-relaxed">
+              El sistema transaccional KateToys concluye satisfactoriamente la 4ta Iteración, respaldado por la resolución íntegra de sus entregables, calidad de código estática y pruebas funcionales de caja negra.
+            </p>
+            <div class="p-4 bg-slate-900 border border-slate-800 rounded-2xl w-full text-xs text-slate-400 space-y-1">
+              <div><strong>Proyecto:</strong> Sistema Web de Gestión de Ventas e Inventario para KateToys</div>
+              <div><strong>Docente Revisor:</strong> Escuela Profesional de Ingeniería Informática - URP</div>
+            </div>
+            <div class="pt-2 text-xs text-slate-500 font-mono">
+              Espacio abierto para la ronda de preguntas y sustentación técnica
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    // -------------------------------------------------------------
+    // CONTROLLER & APPLICATION STATE
+    // -------------------------------------------------------------
+    let currentSlide = 0;
+    const totalSlides = slidesData.length;
+
+    function renderSlide(index) {
+      if (index < 0 || index >= totalSlides) return;
+      currentSlide = index;
+
+      const slide = slidesData[index];
+      const stage = document.getElementById("slide-stage");
+
+      stage.innerHTML = `
+        <div class="slide-enter flex flex-col h-full justify-between">
+          <!-- Slide Header -->
+          <div class="flex items-center justify-between pb-3 border-b border-slate-800/80 mb-4 shrink-0">
+            <div>
+              <span class="text-xs font-mono font-semibold text-brand-400 tracking-wider uppercase block mb-0.5">
+                ${slide.section}
+              </span>
+              <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+                ${slide.title}
+              </h2>
+            </div>
+            <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700/80">
+              <i class="fa-solid fa-layer-group text-brand-400 text-[10px]"></i> ${slide.badge}
+            </span>
+          </div>
+
+          <!-- Slide Body -->
+          <div class="flex-1 overflow-y-auto pr-1">
+            ${slide.content}
+          </div>
+        </div>
+      `;
+
+      // Update Header Trackers
+      document.getElementById("current-slide-num").innerText = index + 1;
+      document.getElementById("total-slides-num").innerText = totalSlides;
+      document.getElementById("section-badge").innerText = slide.section;
+
+      // Progress bar percentage
+      const progressPercent = ((index + 1) / totalSlides) * 100;
+      document.getElementById("progress-bar").style.width = `${progressPercent}%`;
+
+      // Button states
+      document.getElementById("btn-prev").disabled = (index === 0);
+      document.getElementById("btn-next").disabled = (index === totalSlides - 1);
+
+      updateTocActive();
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) {
+        renderSlide(currentSlide + 1);
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        renderSlide(currentSlide - 1);
+      }
+    }
+
+    function goToSlide(index) {
+      renderSlide(index);
+      toggleNavMenu(false);
+    }
+
+    // Navigation Menu Drawer
+    function toggleNavMenu(forceState) {
+      const menu = document.getElementById("nav-menu");
+      const isClosed = menu.classList.contains("translate-x-full");
+      const shouldOpen = (forceState !== undefined) ? forceState : isClosed;
+
+      if (shouldOpen) {
+        menu.classList.remove("translate-x-full");
+      } else {
+        menu.classList.add("translate-x-full");
+      }
+    }
+
+    function buildToc() {
+      const container = document.getElementById("toc-list");
+      container.innerHTML = "";
+
+      let lastSection = "";
+      slidesData.forEach((s, idx) => {
+        if (s.section !== lastSection) {
+          const secHeader = document.createElement("div");
+          secHeader.className = "text-[11px] font-bold text-slate-400 uppercase tracking-wider pt-3 pb-1 border-b border-slate-800 font-mono";
+          secHeader.innerText = s.section;
+          container.appendChild(secHeader);
+          lastSection = s.section;
+        }
+
+        const item = document.createElement("button");
+        item.id = `toc-item-${idx}`;
+        item.onclick = () => goToSlide(idx);
+        item.className = "w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition flex items-center justify-between";
+        item.innerHTML = `
+          <span class="truncate pr-2">${idx + 1}. ${s.title}</span>
+          <span class="text-[10px] font-mono text-slate-400 shrink-0">${idx + 1}</span>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function updateTocActive() {
+      slidesData.forEach((_, idx) => {
+        const item = document.getElementById(`toc-item-${idx}`);
+        if (!item) return;
+        if (idx === currentSlide) {
+          item.className = "w-full text-left px-3 py-2 rounded-lg text-xs font-bold text-brand-300 bg-brand-500/20 border border-brand-500/30 flex items-center justify-between";
+        } else {
+          item.className = "w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition flex items-center justify-between";
+        }
+      });
+    }
+
+    // Full Screen Toggle
+    function toggleFullScreen() {
+      const icon = document.getElementById("fs-icon");
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+        icon.classList.remove("fa-expand");
+        icon.classList.add("fa-compress");
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+          icon.classList.remove("fa-compress");
+          icon.classList.add("fa-expand");
+        }
+      }
+    }
+
+    // Keyboard Shortcuts
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        goToSlide(0);
+      } else if (e.key === "End") {
+        e.preventDefault();
+        goToSlide(totalSlides - 1);
+      } else if (e.key === "f" || e.key === "F") {
+        toggleFullScreen();
+      } else if (e.key === "Escape") {
+        toggleNavMenu(false);
+      }
+    });
+
+    // Initialize application
+    window.onload = function() {
+      buildToc();
+      renderSlide(0);
+    };
+  </script>
+</body>
+</html>
