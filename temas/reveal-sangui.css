@@ -1,0 +1,64 @@
+/* =====================================================================
+   Tema "Sangui" para Reveal.js — misma paleta que franciscorequena.dev
+   Uso: en tu presentación, después de reveal.css, enlaza
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/black.css">
+     <link rel="stylesheet" href="../temas/reveal-sangui.css">
+   ===================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;1,800;1,900&family=Barlow:wght@400;600;700&display=swap");
+
+:root {
+  --r-background-color: #130A0B;
+  --r-main-font: "Barlow", system-ui, sans-serif;
+  --r-main-font-size: 38px;
+  --r-main-color: #EDE3D1;
+  --r-heading-font: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --r-heading-color: #EDE3D1;
+  --r-heading-font-weight: 900;
+  --r-heading-text-transform: none;
+  --r-heading-letter-spacing: -0.01em;
+  --r-heading-line-height: 1;
+  --r-heading1-size: 3.2em;
+  --r-heading2-size: 2.1em;
+  --r-heading3-size: 1.5em;
+  --r-link-color: #D6A84E;
+  --r-link-color-hover: #F2CB78;
+  --r-selection-background-color: #B5121B;
+  --r-selection-color: #EDE3D1;
+  --r-code-font: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Fondo con la franja diagonal carmesí y el filo dorado */
+.reveal-viewport {
+  background:
+    linear-gradient(172deg, transparent 0 30%, #8A0D14 30% 62%, #D6A84E 62% 62.6%, #070304 62.6% 100%),
+    #130A0B;
+}
+
+.reveal h1, .reveal h2, .reveal h3 { font-style: italic; }
+.reveal h1, .reveal h2 { transform: rotate(-3deg); }
+
+/* El primer título de cada diapositiva lleva la barra dorada del menú */
+.reveal h2 {
+  position: relative; display: inline-block; padding: 0 0.25em; color: #070304; isolation: isolate;
+}
+.reveal h2::before {
+  content: ""; position: absolute; inset: 0.08em -0.05em 0.02em; z-index: -1;
+  background: #D6A84E; box-shadow: 0.1em 0.1em 0 #070304; transform: skewX(-14deg);
+}
+
+.reveal strong { color: #D6A84E; }
+.reveal ul li::marker { color: #B5121B; }
+.reveal blockquote { background: #1D1012; border-left: 6px solid #B5121B; box-shadow: none; font-style: italic; }
+.reveal pre { box-shadow: 8px 8px 0 #070304; border-left: 4px solid #D6A84E; }
+.reveal code { color: #F2CB78; }
+
+.reveal .progress { color: #D6A84E; height: 5px; }
+.reveal .controls { color: #D6A84E; }
+.reveal .slide-number { background: #070304; color: #D6A84E; font-family: var(--r-heading-font); font-style: italic; font-size: 18px; }
+
+/* Colores del resaltado de código */
+.reveal pre code { background: #070304; color: #EDE3D1; }
+.reveal .hljs-string, .reveal .hljs-attr, .reveal .hljs-symbol { color: #F2CB78; }
+.reveal .hljs-keyword, .reveal .hljs-built_in, .reveal .hljs-selector-tag { color: #FF7A80; }
+.reveal .hljs-comment { color: #A99387; font-style: italic; }
+.reveal .hljs-number, .reveal .hljs-literal, .reveal .hljs-variable { color: #8FD3B6; }

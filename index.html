@@ -3,38 +3,141 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mis Presentaciones</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>Presentaciones · Francisco Requena</title>
+  <meta name="description" content="Diapositivas de las exposiciones de Francisco Requena, hechas en HTML.">
+  <meta name="theme-color" content="#130A0B">
+  <!-- Seguridad: solo se cargan recursos de este sitio y las fuentes de Google -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,700;1,800;1,900&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Repositorio de Presentaciones</h1>
-      <p class="subtitle">Acceso directo sin inicio de sesión</p>
-    </header>
+  <div class="franja" aria-hidden="true"></div>
+  <div class="franja-oscura" aria-hidden="true"></div>
 
-    <main>
-      <ul class="course-list">
-        <li class="card">
-          <a href="presentaciones/demo-marp.html">
-            Presentación Demo (Marp)
-            <span>Estilo minimalista compilado desde Markdown</span>
-          </a>
-        </li>
-        <li class="card">
-          <a href="presentaciones/demo-reveal.html">
-            Presentación Demo (Reveal.js)
-            <span>Navegación interactiva 2D con CDN</span>
-          </a>
-        </li>
-        <li class="card">
-          <a href="presentaciones/presentacion-calidad-it4.html">
-            Evaluación Final y Certificación de Calidad (IT4)
-            <span>Auditoría de Entregables V&V, SonarQube Docker y Pruebas Funcionales</span>
-          </a>
-        </li>
-      </ul>
-    </main>
-  </div>
+  <header class="contenedor nav">
+    <a class="volver" href="/" data-i18n="volver">Volver al portafolio</a>
+    <button class="idioma" type="button" id="idioma"></button>
+  </header>
+
+  <main class="contenedor">
+    <section class="portada">
+      <h1 class="portada__titulo" data-i18n="titulo">Presentaciones</h1>
+      <p class="portada__texto" data-i18n="intro"></p>
+      <p class="portada__ayuda" data-i18n="ayuda"></p>
+    </section>
+
+    <ol class="lista" id="lista"></ol>
+
+    <section class="demos" id="demos" hidden>
+      <h2 class="demos__titulo" data-i18n="demos">Plantillas de prueba</h2>
+      <ol class="lista" id="lista-demos"></ol>
+    </section>
+  </main>
+
+  <footer class="contenedor pie">
+    <span>© <span id="anio"></span> Francisco Requena</span>
+    <a href="/">franciscorequena.dev</a>
+  </footer>
+
+  <a class="sangui" href="/" id="sangui">
+    <p class="globo" id="globo" role="status" hidden></p>
+    <span class="sangui__boton"><svg class="sangui__svg" viewBox="0 0 400 400" aria-hidden="true" focusable="false"> <ellipse class="masc-sombra" cx="200" cy="362" rx="72" ry="11" fill="#070304" opacity=".5"/> <g class="masc-cuerpo"> <!-- capa --> <path class="masc-capa" d="M148 186 Q200 170 252 186 L286 320 Q243 342 200 332 Q157 342 114 320 Z" fill="#8A0D14" stroke="#4A080C" stroke-width="3"/> <!-- piernas --> <rect x="168" y="292" width="26" height="40" rx="10" fill="#1D1012"/> <rect x="206" y="292" width="26" height="40" rx="10" fill="#1D1012"/> <path d="M166 326 h30 v6 a6 6 0 0 1 -6 6 h-18 a6 6 0 0 1 -6 -6Z M204 326 h30 v6 a6 6 0 0 1 -6 6 h-18 a6 6 0 0 1 -6 -6Z" fill="#D6A84E"/> <!-- brazo izquierdo --> <rect x="134" y="208" width="24" height="64" rx="12" fill="#EDE3D1" stroke="#B9AE9C" stroke-width="2" transform="rotate(12 146 212)"/> <!-- torso --> <path d="M158 198 Q200 186 242 198 L252 298 Q200 314 148 298 Z" fill="#EDE3D1" stroke="#B9AE9C" stroke-width="2"/> <path d="M152 282 Q200 296 248 282 L250 296 Q200 310 150 296 Z" fill="#D6A84E"/> <!-- pantalla del pecho con prompt de terminal --> <rect x="176" y="222" width="48" height="34" rx="6" fill="#070304" stroke="#D6A84E" stroke-width="2"/> <polyline points="185,231 193,239 185,247" fill="none" stroke="#D6A84E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/> <rect class="masc-cursor" x="198" y="244" width="15" height="4" rx="1" fill="#D6A84E"/> <!-- brazo derecho (saluda) --> <g class="masc-brazo-der"> <rect x="242" y="208" width="24" height="64" rx="12" fill="#EDE3D1" stroke="#B9AE9C" stroke-width="2" transform="rotate(-12 254 212)"/> </g> <!-- antena --> <line x1="200" y1="84" x2="200" y2="60" stroke="#D6A84E" stroke-width="4" stroke-linecap="round"/> <circle class="masc-antena-luz" cx="200" cy="55" r="9" fill="#FFD27A"/> <circle cx="200" cy="55" r="5" fill="#FFF3D6"/> <!-- capucha y cabeza --> <path d="M136 150 Q136 82 200 80 Q264 82 264 150 Q264 196 200 200 Q136 196 136 150 Z" fill="#B5121B" stroke="#4A080C" stroke-width="3"/> <path d="M136 120 L118 98 L146 108 Z M264 120 L282 98 L254 108 Z" fill="#D6A84E"/> <circle cx="200" cy="152" r="44" fill="#EDE3D1"/> <rect x="166" y="134" width="68" height="32" rx="16" fill="#070304"/> <rect class="masc-ojo" x="181" y="141" width="11" height="18" rx="5.5" fill="#D6A84E"/> <rect class="masc-ojo" x="208" y="141" width="11" height="18" rx="5.5" fill="#D6A84E"/> <circle cx="172" cy="178" r="6" fill="#E7A9A1" opacity=".8"/> <circle cx="228" cy="178" r="6" fill="#E7A9A1" opacity=".8"/> <path d="M192 180 Q200 186 208 180" fill="none" stroke="#5B4A44" stroke-width="3" stroke-linecap="round"/> <path d="M200 86 l6 10 -6 10 -6 -10z" fill="#D6A84E"/> </g> </svg></span>
+  </a>
+
+  <script src="presentaciones.js"></script>
+  <script>
+    // Textos de la interfaz en español e inglés
+    const UI = {
+      es: {
+        tituloPagina: "Presentaciones · Francisco Requena", volver: "Volver al portafolio", titulo: "Presentaciones",
+        intro: "Diapositivas de mis exposiciones en la universidad, hechas en HTML y publicadas con GitHub Pages. Se ven directo en el navegador, sin iniciar sesión.",
+        ayuda: "<kbd>↑</kbd><kbd>↓</kbd> elegir <kbd>Enter</kbd> abrir",
+        demos: "Plantillas de prueba", ver: "Ver presentación", diapositivas: "diapositivas",
+        cambiarIdioma: "View in English", sangui: "Sangui: volver al portafolio",
+        saludo: "¡Elige una presentación!", pista: "Tócame para volver al portafolio", pistaRaton: "Clic aquí para volver al portafolio"
+      },
+      en: {
+        tituloPagina: "Slides · Francisco Requena", volver: "Back to portfolio", titulo: "Slides",
+        intro: "Slides from my university presentations, built in HTML and published with GitHub Pages. They open right in the browser, no sign-in needed.",
+        ayuda: "<kbd>↑</kbd><kbd>↓</kbd> choose <kbd>Enter</kbd> open",
+        demos: "Test templates", ver: "View slides", diapositivas: "slides",
+        cambiarIdioma: "Ver en español", sangui: "Sangui: back to the portfolio",
+        saludo: "Pick a presentation!", pista: "Tap me to go back to the portfolio", pistaRaton: "Click me to go back to the portfolio"
+      }
+    };
+    // Mismo idioma que el portafolio (se guarda en el mismo navegador y dominio)
+    const IDIOMA = (() => {
+      const p = new URLSearchParams(location.search).get("lang");
+      if (p === "es" || p === "en") return p;
+      try { const g = localStorage.getItem("idioma"); if (g === "es" || g === "en") return g; } catch (e) {}
+      return /^es\b/i.test(navigator.language || "es") ? "es" : "en";
+    })();
+    const u = (k) => UI[IDIOMA][k] ?? UI.es[k];
+    const t = (v) => (v && typeof v === "object") ? (v[IDIOMA] ?? v.es) : (v ?? "");
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const $ = (id) => document.getElementById(id);
+
+    document.documentElement.lang = IDIOMA;
+    document.title = u("tituloPagina");
+    document.querySelectorAll("[data-i18n]").forEach((el) => { el.innerHTML = u(el.dataset.i18n); });
+    $("idioma").textContent = IDIOMA === "es" ? "EN" : "ES";
+    $("idioma").setAttribute("aria-label", u("cambiarIdioma"));
+    $("idioma").addEventListener("click", () => {
+      try { localStorage.setItem("idioma", IDIOMA === "es" ? "en" : "es"); } catch (e) {}
+      const url = new URL(location.href); url.searchParams.delete("lang"); url.hash = "";
+      location.replace(url.toString());
+    });
+    $("anio").textContent = new Date().getFullYear();
+
+    // Fichas
+    function ficha(p, i) {
+      const meta = [
+        `<span class="herramienta">${esc(p.herramienta)}</span>`,
+        p.lugar && `<span>${esc(t(p.lugar))}</span>`,
+        p.periodo && `<span>${esc(p.periodo)}</span>`,
+        p.diapositivas && `<span>${p.diapositivas} ${u("diapositivas")}</span>`
+      ].filter(Boolean).join("");
+      return `<li class="ficha">
+        <a class="ficha__enlace" href="${esc(p.archivo)}">
+          <span class="ficha__num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
+          <div>
+            <p class="ficha__meta">${meta}</p>
+            <h2 class="ficha__titulo">${p.proyecto ? `<span class="ficha__proyecto">${esc(p.proyecto)}</span>` : ""}${esc(t(p.titulo))}</h2>
+            <p class="ficha__desc">${esc(t(p.descripcion))}</p>
+            ${p.temas && p.temas.length ? `<ul class="etiquetas">${p.temas.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+          </div>
+          <span class="ficha__ir" aria-hidden="true">${u("ver")}</span>
+        </a>
+      </li>`;
+    }
+    const reales = PRESENTACIONES.filter((p) => !p.demo);
+    const demos = PRESENTACIONES.filter((p) => p.demo);
+    $("lista").innerHTML = reales.map(ficha).join("");
+    if (demos.length) { $("lista-demos").innerHTML = demos.map(ficha).join(""); $("demos").hidden = false; }
+
+    // Teclado: ↑ ↓ para moverse entre presentaciones, Enter para abrir
+    const enlaces = [...document.querySelectorAll(".ficha__enlace")];
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      e.preventDefault();
+      const i = enlaces.indexOf(document.activeElement);
+      const sig = i === -1 ? 0 : (i + (e.key === "ArrowDown" ? 1 : -1) + enlaces.length) % enlaces.length;
+      enlaces[sig].focus();
+      enlaces[sig].scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
+
+    // Sangui saluda y luego avisa cómo volver
+    const globo = $("globo");
+    $("sangui").setAttribute("aria-label", u("sangui"));
+    function decir(texto, ms) { globo.hidden = true; void globo.offsetWidth; globo.textContent = texto; globo.hidden = false; clearTimeout(globo._t); globo._t = setTimeout(() => { globo.hidden = true; }, ms); }
+    setTimeout(() => decir(u("saludo"), 2600), 1000);
+    setTimeout(() => decir(matchMedia("(hover: none)").matches ? u("pista") : u("pistaRaton"), 3600), 3900);
+    $("sangui").addEventListener("mouseenter", () => decir(u("volver"), 1800));
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelector(".sangui svg").pauseAnimations();
+  </script>
 </body>
 </html>

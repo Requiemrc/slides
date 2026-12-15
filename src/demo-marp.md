@@ -1,8 +1,6 @@
-
 ---
 marp: true
-theme: default
-class: invert
+theme: sangui
 paginate: true
 ---
 # Presentación con Marp

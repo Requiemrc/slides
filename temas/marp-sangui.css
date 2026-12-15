@@ -1,0 +1,50 @@
+/* @theme sangui */
+/* =====================================================================
+   Tema "Sangui" para Marp — misma paleta que franciscorequena.dev
+   Uso: en el encabezado del .md pon  theme: sangui
+   y compila con:
+     npx @marp-team/marp-cli src/mi-presentacion.md --theme-set temas/marp-sangui.css -o presentaciones/mi-presentacion.html
+   ===================================================================== */
+@import 'default';
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;1,800;1,900&family=Barlow:wght@400;600;700&display=swap');
+
+section {
+  background:
+    linear-gradient(172deg, transparent 0 30%, #8A0D14 30% 62%, #D6A84E 62% 62.6%, #070304 62.6% 100%),
+    #130A0B;
+  color: #EDE3D1;
+  font-family: "Barlow", system-ui, sans-serif;
+  font-size: 30px;
+  padding: 70px 80px;
+}
+h1, h2, h3 {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-style: italic; font-weight: 900; line-height: 1; letter-spacing: -0.01em; color: #EDE3D1;
+}
+h1 { font-size: 2.8em; transform: rotate(-3deg); transform-origin: left; border: 0; }
+h2 {
+  position: relative; display: inline-block; font-size: 1.8em; color: #070304; padding: 0 0.25em;
+  transform: rotate(-3deg); transform-origin: left; isolation: isolate; border: 0;
+}
+h2::before {
+  content: ""; position: absolute; inset: 0.08em -0.05em 0.02em; z-index: -1;
+  background: #D6A84E; box-shadow: 0.1em 0.1em 0 #070304; transform: skewX(-14deg);
+}
+h3 { color: #D6A84E; }
+strong { color: #D6A84E; }
+a { color: #D6A84E; }
+ul li::marker { color: #B5121B; }
+blockquote { border-left: 6px solid #B5121B; background: #1D1012; color: #EDE3D1; padding: 0.4em 1em; font-style: italic; }
+pre { background: #070304; border-left: 4px solid #D6A84E; box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.5); }
+code { background: #1D1012; color: #F2CB78; }
+pre code { background: transparent; }
+section::after { /* número de página */
+  font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800;
+  color: #D6A84E; font-size: 22px; right: 40px; bottom: 26px;
+}
+/* Colores del resaltado de código */
+pre, pre code { color: #EDE3D1; }
+.hljs-string, .hljs-attr, .hljs-symbol { color: #F2CB78; }
+.hljs-keyword, .hljs-built_in, .hljs-selector-tag { color: #FF7A80; }
+.hljs-comment { color: #A99387; font-style: italic; }
+.hljs-number, .hljs-literal, .hljs-variable { color: #8FD3B6; }
